@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#14532d" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Golf Bet Manager" />
   <meta name="mobile-web-app-capable" content="yes" />
   <title>Golf Bet Manager</title>
 
-  <!-- CDN libraries so this can run as one file on GitHub Pages. -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -18,1211 +18,241 @@
 
   <style>
     :root { color-scheme: light; }
-    html { scroll-behavior: smooth; }
-    body { background: #f6f8f5; }
-    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
-    .card { background: white; border: 1px solid #e5e7eb; border-radius: 1.25rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); }
-    .btn { border-radius: 0.9rem; padding: 0.8rem 1rem; font-weight: 800; transition: 0.12s ease; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #f8fafc; }
+    body { margin: 0; background: #f8fafc; color: #0f172a; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .safe-bottom { padding-bottom: max(6.5rem, env(safe-area-inset-bottom)); }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1.1rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.055); }
+    .btn { border-radius: 0.9rem; padding: 0.8rem 1rem; font-weight: 850; transition: 0.12s ease; display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 46px; }
     .btn:active { transform: scale(0.98); }
-    .btn-primary { background: #14532d; color: white; }
-    .btn-primary:hover { background: #166534; }
+    .btn-primary { background: #166534; color: white; }
+    .btn-primary:hover { background: #14532d; }
     .btn-secondary { background: #ecfdf5; color: #14532d; border: 1px solid #bbf7d0; }
+    .btn-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
     .btn-danger { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .btn-ghost { background: #f8fafc; color: #334155; border: 1px solid #e2e8f0; }
-    .input { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.85rem; padding: 0.72rem 0.85rem; background: white; outline: none; }
+    .btn-ghost { background: #ffffff; color: #334155; border: 1px solid #cbd5e1; }
+    .input { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.85rem; padding: 0.72rem 0.85rem; background: white; color: #0f172a; outline: none; min-height: 46px; }
     .input:focus { border-color: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14); }
-    .pill { border-radius: 999px; padding: 0.25rem 0.6rem; font-size: 0.74rem; font-weight: 800; }
+    .pill { border-radius: 999px; padding: 0.25rem 0.6rem; font-size: 0.74rem; font-weight: 850; }
     .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; }
-    th { text-align: left; font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.7rem; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+    th { text-align: left; font-size: 0.72rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.7rem; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
     td { padding: 0.7rem; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
     .filepond--root { font-family: inherit; margin-bottom: 0; }
-    .filepond--drop-label { color: #14532d; font-weight: 800; }
-    .step-link.active { background: #14532d; color: white; border-color: #14532d; }
-    @media (prefers-color-scheme: dark) {
-      :root { color-scheme: dark; }
-      body { background: #07130c; color: #e5e7eb; }
-      .card { background: #0f1f15; border-color: #24412c; box-shadow: none; }
-      .input { background: #0b1710; border-color: #2d4c36; color: #e5e7eb; }
-      th { color: #9ca3af; border-bottom-color: #24412c; }
-      td { border-bottom-color: #1e3325; }
-      .btn-ghost { background: #0b1710; color: #d1d5db; border-color: #2d4c36; }
-    }
+    .filepond--panel-root { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .filepond--drop-label { color: #14532d; font-weight: 850; }
+    .step-link.active { background: #166534; color: white; border-color: #166534; }
+    .mobile-bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,0.96); border-top: 1px solid #e2e8f0; backdrop-filter: blur(14px); padding: 0.55rem 0.55rem max(0.55rem, env(safe-area-inset-bottom)); }
+    .mobile-bottom-nav button { min-width: 0; flex: 1; padding: 0.55rem 0.3rem; border-radius: 0.8rem; font-size: 0.73rem; font-weight: 850; color: #334155; }
+    .mobile-bottom-nav button.active { background: #dcfce7; color: #14532d; }
+    @media (min-width: 768px) { .mobile-bottom-nav { display: none; } .safe-bottom { padding-bottom: 2rem; } }
   </style>
 </head>
-<body class="min-h-screen text-slate-900">
+<body>
   <div id="app"></div>
 
   <script>
-    /**********************************************************************
-     * Golf Bet Manager
-     * One-file GitHub Pages version.
-     * Libraries used by CDN: Tailwind, PapaParse, jsPDF, FilePond.
-     **********************************************************************/
-
-    const STORAGE_KEY = 'golf-bet-manager-current-v1';
-    const SAVED_KEY = 'golf-bet-manager-saved-v1';
-
-    const defaultPars = {
-      1: 4, 2: 5, 3: 4, 4: 4, 5: 3, 6: 5, 7: 4, 8: 3, 9: 4,
-      10: 4, 11: 3, 12: 5, 13: 4, 14: 4, 15: 3, 16: 5, 17: 4, 18: 4
-    };
-
+    const STORAGE_KEY = 'golf-bet-manager-current-v2';
+    const SAVED_KEY = 'golf-bet-manager-saved-v2';
+    const defaultPars = { 1:4, 2:5, 3:4, 4:4, 5:3, 6:5, 7:4, 8:3, 9:4, 10:4, 11:3, 12:5, 13:4, 14:4, 15:3, 16:5, 17:4, 18:4 };
     const app = document.getElementById('app');
-
-    const state = loadLocal() || createEmptyState();
+    let state = loadLocal() || createEmptyState();
     let activeSection = 'dashboard';
     let wheelPreview = [];
 
-    function createEmptyState() {
-      return {
-        round: {
-          title: 'Golf Bet Manager Round',
-          dateText: '',
-          courseName: '',
-          uploadedFileName: '',
-          pars: { ...defaultPars },
-          strokeIndexes: {},
-          teeTimes: [],
-          rawSectionsFound: [],
-        },
-        players: [],
-        bets: [],
-        wheels: [],
-        customBets: [],
-        betSheet: { fileName: '', fileType: '', dataUrl: '', notes: '' },
-        warnings: [],
-        settings: { payoutStyle: 'teamTotal' },
-        lastResults: null,
-      };
-    }
+    function createEmptyState(){ return { round:{ title:'Golf Bet Manager Round', dateText:'', courseName:'', uploadedFileName:'', pars:{...defaultPars}, strokeIndexes:{}, teeTimes:[], rawSectionsFound:[] }, players:[], bets:[], wheels:[], customBets:[], betSheet:{ fileName:'', fileType:'', dataUrl:'', notes:'' }, warnings:[], lastResults:null }; }
+    function saveLocal(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function loadLocal(){ try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
+    function clean(v){ return String(v ?? '').trim(); }
+    function id(){ return 'id_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+    function norm(v){ return clean(v).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+    function escapeHtml(s){ return clean(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;'); }
+    function money(n){ const amount=Number(n||0); const f=Math.abs(amount).toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:2}); return amount < 0 ? '-' + f : f; }
+    function toNumber(v){ const raw=clean(v).replace(/^\+/,''); if(!raw) return null; if(/^e$/i.test(raw)) return 0; const n=Number(raw.replace(/[$,()]/g,'')); return Number.isFinite(n)?n:null; }
+    function toMoney(v){ const raw=clean(v); if(!raw) return 0; const negative=raw.includes('-') || /^\(.+\)$/.test(raw); const n=Number(raw.replace(/[$,()\s-]/g,'')); return Number.isFinite(n) ? (negative ? -Math.abs(n) : n) : 0; }
+    function parseHdcp(v){ const n=Number(clean(v).replace(/^\+/,'')); return Number.isFinite(n)?n:null; }
+    function playerName(pid){ return state.players.find(p=>p.id===pid)?.name || 'Unknown'; }
+    function getPlayer(pid){ return state.players.find(p=>p.id===pid); }
+    function teamLabel(team){ return team.map(playerName).join(' / '); }
+    function areaLabel(area){ return area === 'front' ? 'Front 9' : area === 'back' ? 'Back 9' : 'Total 18'; }
+    function holesForArea(area){ return area === 'front' ? [1,2,3,4,5,6,7,8,9] : area === 'back' ? [10,11,12,13,14,15,16,17,18] : [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18]; }
+    function playerOptions(selectedId=''){ return `<option value="">Choose player</option>` + state.players.map(p=>`<option value="${p.id}" ${p.id===selectedId?'selected':''}>${escapeHtml(p.name)}</option>`).join(''); }
+    function matchupKey(teamA, teamB){ const a=[...teamA].sort().join('+'); const b=[...teamB].sort().join('+'); return [a,b].sort().join(' VS '); }
+    function allExistingMatchupKeys(){ const keys=new Set(); state.bets.forEach(b=>keys.add(matchupKey(b.teamA,b.teamB))); state.wheels.forEach(w=>w.matchups.forEach(m=>keys.add(matchupKey(m.teamA,m.teamB)))); return keys; }
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function loadLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (_) {
-        return null;
-      }
-    }
-
-    function money(n) {
-      const amount = Number(n || 0);
-      const abs = Math.abs(amount);
-      const formatted = abs.toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 });
-      return amount < 0 ? '-' + formatted : formatted;
-    }
-
-    function clean(v) { return String(v ?? '').trim(); }
-    function id() { return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
-    function norm(v) { return clean(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
-    function toNumber(v) {
-      const raw = clean(v).replace(/^\+/, '');
-      if (!raw) return null;
-      if (/^e$/i.test(raw)) return 0;
-      const n = Number(raw.replace(/[$,()]/g, ''));
-      return Number.isFinite(n) ? n : null;
-    }
-    function toMoney(v) {
-      const raw = clean(v);
-      if (!raw) return 0;
-      const negative = raw.includes('-') || /^\(.+\)$/.test(raw);
-      const n = Number(raw.replace(/[$,()\s-]/g, ''));
-      if (!Number.isFinite(n)) return 0;
-      return negative ? -Math.abs(n) : n;
-    }
-    function parseHdcp(v) {
-      const raw = clean(v).replace(/^\+/, '');
-      const n = Number(raw);
-      return Number.isFinite(n) ? n : null;
-    }
-    function escapeHtml(s) {
-      return clean(s)
-        .replaceAll('&', '&amp;')
-        .replaceAll('<', '&lt;')
-        .replaceAll('>', '&gt;')
-        .replaceAll('"', '&quot;')
-        .replaceAll("'", '&#039;');
-    }
-    function playerName(pid) {
-      return state.players.find(p => p.id === pid)?.name || 'Unknown';
-    }
-    function teamLabel(team) { return team.map(playerName).join(' / '); }
-    function holesForArea(area) {
-      if (area === 'front') return [1,2,3,4,5,6,7,8,9];
-      if (area === 'back') return [10,11,12,13,14,15,16,17,18];
-      return [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
-    }
-    function areaLabel(area) {
-      if (area === 'front') return 'Front 9';
-      if (area === 'back') return 'Back 9';
-      return 'Total 18';
-    }
-    function matchupKey(teamA, teamB) {
-      const a = [...teamA].sort().join('+');
-      const b = [...teamB].sort().join('+');
-      return [a, b].sort().join(' VS ');
-    }
-    function allExistingMatchupKeys() {
-      const keys = new Set();
-      for (const bet of state.bets) keys.add(matchupKey(bet.teamA, bet.teamB));
-      for (const wheel of state.wheels) {
-        for (const m of wheel.matchups) keys.add(matchupKey(m.teamA, m.teamB));
-      }
-      return keys;
-    }
-    function playerOptions(selectedId = '') {
-      return `<option value="">Choose player</option>` + state.players.map(p =>
-        `<option value="${p.id}" ${p.id === selectedId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`
-      ).join('');
-    }
-
-    /**********************************************************************
-     * Squabbit CSV parser for the uploaded sample format.
-     **********************************************************************/
-
-    function parseSquabbitCsv(csvText, fileName = '') {
-      const parsed = Papa.parse(csvText, { skipEmptyLines: false });
+    function parseSquabbitCsv(csvText, fileName=''){
+      const parsed = Papa.parse(csvText, { skipEmptyLines:false });
       const rows = (parsed.data || []).map(r => r.map(clean));
+      const imported = createEmptyState();
       const warnings = [];
-      const rawSectionsFound = [];
       const first = rows.find(r => r.some(Boolean)) || [];
-      const nextState = createEmptyState();
-      nextState.round.title = first[0] || 'Squabbit Round';
-      nextState.round.dateText = first[1] || '';
-      nextState.round.uploadedFileName = fileName;
+      imported.round.title = first[0] || 'Squabbit Round';
+      imported.round.dateText = first[1] || '';
+      imported.round.uploadedFileName = fileName;
 
       const playersIndex = findSection(rows, 'Players');
-      if (playersIndex >= 0) {
-        rawSectionsFound.push('Players');
-        nextState.players = parsePlayersSection(rows, playersIndex, warnings);
-      } else {
-        warnings.push('No Players section found. You can still load sample data or add players later.');
+      if (playersIndex >= 0) { imported.round.rawSectionsFound.push('Players'); imported.players = parsePlayersSection(rows, playersIndex, warnings); }
+      else warnings.push('No Players section found.');
+
+      ['Skins','Best Ball','Strokeplay','Round 1'].forEach(s => { if(findSection(rows,s) >= 0) imported.round.rawSectionsFound.push(s); });
+      const byName = new Map(imported.players.map(p => [norm(p.name), p]));
+      const roundData = parseRoundBlocks(rows);
+      imported.round.pars = Object.keys(roundData.pars).length ? roundData.pars : {...defaultPars};
+      imported.round.strokeIndexes = roundData.strokeIndexes;
+      imported.round.teeTimes = roundData.teeTimes;
+      imported.round.courseName = roundData.courseName;
+      imported.round.dateText = roundData.dateText || imported.round.dateText;
+      roundData.playersWithScores.forEach(scored => {
+        const p = byName.get(norm(scored.name));
+        if (p) Object.assign(p, scored);
+        else if (scored.name) { warnings.push(`Score row found for ${scored.name}, but that player was not listed in Players.`); imported.players.push({...scored, id:norm(scored.name)||id(), aliases:buildAliases(scored.name)}); }
+      });
+      if(imported.players.length && !roundData.playersWithScores.length) warnings.push('Players imported, but no hole-by-hole scores found yet. This is fine for a pre-round file.');
+      imported.warnings = warnings;
+      return imported;
+    }
+    function findSection(rows,name){ return rows.findIndex(r => clean(r[0])===name && r.slice(1).every(c=>!clean(c))); }
+    function isBlankRow(row){ return !row || row.every(c=>!clean(c)); }
+    function isTopSection(row){ return ['Players','Skins','Best Ball','Strokeplay','Round 1'].includes(clean(row[0])) && row.slice(1).every(c=>!clean(c)); }
+    function findNextNonBlank(rows,start){ for(let i=start;i<rows.length;i++) if(!isBlankRow(rows[i])) return i; return -1; }
+    function findNextSection(rows,start){ for(let i=start;i<rows.length;i++) if(isTopSection(rows[i])) return i; return rows.length; }
+    function rowToObj(header,row){ const obj={}; header.forEach((h,i)=>obj[h]=row[i]??''); return obj; }
+    function parsePlayersSection(rows,idx,warnings){
+      const headerIdx=findNextNonBlank(rows,idx+1); if(headerIdx<0) return [];
+      const header=rows[headerIdx], end=findNextSection(rows,headerIdx+1), players=[];
+      for(let i=headerIdx+1;i<end;i++){ const row=rows[i]; if(isBlankRow(row)) continue; const obj=rowToObj(header,row); const name=clean(obj.Name); if(!name) continue;
+        players.push({ id:norm(name)||id(), name, handicapText:clean(obj.Hdcp), handicap:parseHdcp(obj.Hdcp), role:clean(obj.Role), joined:/^true$/i.test(clean(obj.Joined)), tee:clean(obj.Tee), cart:clean(obj.Cart), totalFees:toMoney(obj['Total fees']), paid:toMoney(obj.Paid), won:toMoney(obj.Won), paidOut:toMoney(obj['Paid Out']), owes:toMoney(obj.Owes), aliases:buildAliases(name), holes:[], statRows:[] });
       }
-
-      const playerByName = new Map(nextState.players.map(p => [norm(p.name), p]));
-
-      const skinsIndex = findSection(rows, 'Skins');
-      if (skinsIndex >= 0) rawSectionsFound.push('Skins');
-      const bestBallIndex = findSection(rows, 'Best Ball');
-      if (bestBallIndex >= 0) rawSectionsFound.push('Best Ball');
-      const strokeplayIndex = findSection(rows, 'Strokeplay');
-      if (strokeplayIndex >= 0) rawSectionsFound.push('Strokeplay');
-      const round1Index = findSection(rows, 'Round 1');
-      if (round1Index >= 0) rawSectionsFound.push('Round 1');
-
-      const roundData = parseRoundBlocks(rows, playerByName, warnings);
-      nextState.round.rawSectionsFound = rawSectionsFound;
-      nextState.round.pars = Object.keys(roundData.pars).length ? roundData.pars : { ...defaultPars };
-      nextState.round.strokeIndexes = roundData.strokeIndexes;
-      nextState.round.teeTimes = roundData.teeTimes;
-      nextState.round.courseName = roundData.courseName || nextState.round.courseName;
-      nextState.round.dateText = roundData.dateText || nextState.round.dateText;
-
-      // Merge scores into players by normalized name.
-      for (const scored of roundData.playersWithScores) {
-        const match = playerByName.get(norm(scored.name));
-        if (match) {
-          match.tee = scored.tee || match.tee;
-          match.handicap = scored.handicap ?? match.handicap;
-          match.handicapText = scored.handicapText || match.handicapText;
-          match.holes = scored.holes;
-          match.out = scored.out;
-          match.in = scored.in;
-          match.total = scored.total;
-          match.statRows = scored.statRows || [];
-        } else if (scored.name) {
-          warnings.push(`Score row found for ${scored.name}, but that player was not listed in the Players section.`);
-          nextState.players.push({
-            id: norm(scored.name) || id(),
-            name: scored.name,
-            handicap: scored.handicap,
-            handicapText: scored.handicapText,
-            tee: scored.tee,
-            aliases: buildAliases(scored.name),
-            holes: scored.holes,
-            out: scored.out,
-            in: scored.in,
-            total: scored.total,
-            statRows: scored.statRows || [],
-          });
-        }
-      }
-
-      if (nextState.players.length && !roundData.playersWithScores.length) {
-        warnings.push('Players were imported, but no hole-by-hole scores were found yet. That is okay for a pre-round file.');
-      }
-
-      nextState.warnings = warnings;
-      return nextState;
-    }
-
-    function findSection(rows, name) {
-      return rows.findIndex(r => clean(r[0]) === name && r.slice(1).every(c => !clean(c)));
-    }
-    function isBlankRow(row) { return !row || row.every(c => !clean(c)); }
-    function isTopSection(row) {
-      return ['Players', 'Skins', 'Best Ball', 'Strokeplay', 'Round 1'].includes(clean(row[0])) && row.slice(1).every(c => !clean(c));
-    }
-    function findNextNonBlank(rows, start) {
-      for (let i = start; i < rows.length; i++) if (!isBlankRow(rows[i])) return i;
-      return -1;
-    }
-    function findNextSection(rows, start) {
-      for (let i = start; i < rows.length; i++) if (isTopSection(rows[i])) return i;
-      return rows.length;
-    }
-    function rowToObj(header, row) {
-      const obj = {};
-      header.forEach((h, i) => obj[h] = row[i] ?? '');
-      return obj;
-    }
-    function parsePlayersSection(rows, idx, warnings) {
-      const headerIdx = findNextNonBlank(rows, idx + 1);
-      if (headerIdx < 0) return [];
-      const header = rows[headerIdx];
-      const end = findNextSection(rows, headerIdx + 1);
-      const players = [];
-      for (let i = headerIdx + 1; i < end; i++) {
-        const row = rows[i];
-        if (isBlankRow(row)) continue;
-        const obj = rowToObj(header, row);
-        const name = clean(obj.Name);
-        if (!name) continue;
-        players.push({
-          id: norm(name) || id(),
-          name,
-          handicapText: clean(obj.Hdcp),
-          handicap: parseHdcp(obj.Hdcp),
-          role: clean(obj.Role),
-          joined: /^true$/i.test(clean(obj.Joined)),
-          whsId: clean(obj['WHS Id']),
-          email: clean(obj.Email),
-          phone: clean(obj.Phone),
-          gender: clean(obj.Gender),
-          tee: clean(obj.Tee),
-          cart: clean(obj.Cart),
-          totalFees: toMoney(obj['Total fees']),
-          paid: toMoney(obj.Paid),
-          won: toMoney(obj.Won),
-          paidOut: toMoney(obj['Paid Out']),
-          owes: toMoney(obj.Owes),
-          aliases: buildAliases(name),
-          holes: [],
-          statRows: [],
-        });
-      }
-      if (!players.length) warnings.push('Players section was found, but no player rows were parsed.');
+      if(!players.length) warnings.push('Players section found, but no player rows were parsed.');
       return players;
     }
-    function buildAliases(name) {
-      const parts = clean(name).split(/\s+/).filter(Boolean);
-      const aliases = new Set([name]);
-      if (parts.length >= 2) {
-        aliases.add(parts[0]);
-        aliases.add(parts[parts.length - 1]);
-        aliases.add(parts[0][0] + parts[parts.length - 1]);
-        aliases.add(parts[0][0] + '. ' + parts[parts.length - 1]);
-      }
-      return [...aliases].filter(Boolean);
-    }
-    function holeCols(header) {
-      const cols = [];
-      header.forEach((h, i) => {
-        const m = /^Hole\s+(\d+)$/i.exec(clean(h));
-        if (m) cols.push({ hole: Number(m[1]), index: i });
-      });
-      return cols.sort((a, b) => a.hole - b.hole);
-    }
-    function parseRoundBlocks(rows, playerByName, warnings) {
-      const result = {
-        courseName: '',
-        dateText: '',
-        pars: {},
-        strokeIndexes: {},
-        teeTimes: [],
-        playersWithScores: [],
-      };
-
-      for (let i = 0; i < rows.length; i++) {
-        const row = rows[i];
-        if (!row || isBlankRow(row)) continue;
-
-        const possibleHeader = findHeaderNear(rows, i + 1);
-        if (!row[0] || !row[1] || possibleHeader < 0 || possibleHeader > i + 3) continue;
-
-        const header = rows[possibleHeader];
-        if (!header.includes('Hole 1') || !header.includes('Hole 18')) continue;
-
-        const siIdx = findRowAfter(rows, possibleHeader + 1, r => clean(r[0]) === 'S.I.', possibleHeader + 4);
-        const parIdx = findRowAfter(rows, possibleHeader + 1, r => clean(r[0]) === 'Par', possibleHeader + 5);
-        if (siIdx < 0 || parIdx < 0) continue;
-
-        const courseName = row[0];
-        const timeText = row[1];
-        result.courseName ||= courseName;
-        result.dateText ||= timeText;
-        result.teeTimes.push({ courseName, timeText });
-
-        const hcols = holeCols(header);
-        const outIdx = header.findIndex(h => h === 'Out');
-        const inIdx = header.findIndex(h => h === 'In');
-        const totalIdx = header.findIndex(h => h === 'Total');
-        const siRow = rows[siIdx];
-        const parRow = rows[parIdx];
-
-        hcols.forEach(({ hole, index }) => {
-          const par = toNumber(parRow[index]);
-          const si = toNumber(siRow[index]);
-          if (par !== null) result.pars[hole] = par;
-          if (si !== null) result.strokeIndexes[hole] = si;
-        });
-
-        let current = null;
-        let j = parIdx + 1;
-        while (j < rows.length) {
-          const r = rows[j];
-          if (isBlankRow(r)) { j++; continue; }
-          if (isTopSection(r)) break;
-          if (looksLikeAnotherTeeBlock(rows, j)) break;
-
-          if (clean(r[0])) {
-            current = {
-              id: norm(r[0]),
-              name: clean(r[0]),
-              tee: clean(r[1]),
-              handicapText: clean(r[2]),
-              handicap: parseHdcp(r[2]),
-              holes: hcols.map(({ hole, index }) => ({
-                hole,
-                gross: toNumber(r[index]),
-                par: result.pars[hole] ?? null,
-                strokeIndex: result.strokeIndexes[hole] ?? null,
-              })),
-              out: outIdx >= 0 ? toNumber(r[outIdx]) : null,
-              in: inIdx >= 0 ? toNumber(r[inIdx]) : null,
-              total: totalIdx >= 0 ? toNumber(r[totalIdx]) : null,
-              statRows: [],
-            };
-            result.playersWithScores.push(current);
-          } else if (current && clean(r[1])) {
-            const values = {};
-            hcols.forEach(({ hole, index }) => values[hole] = toNumber(r[index]));
-            current.statRows.push({
-              label: clean(r[1]),
-              handicapText: clean(r[2]),
-              holeValues: values,
-              out: outIdx >= 0 ? toNumber(r[outIdx]) : null,
-              in: inIdx >= 0 ? toNumber(r[inIdx]) : null,
-              total: totalIdx >= 0 ? toNumber(r[totalIdx]) : null,
-            });
-          }
+    function buildAliases(name){ const parts=clean(name).split(/\s+/).filter(Boolean); const set=new Set([name]); if(parts.length>=2){ set.add(parts[0]); set.add(parts.at(-1)); set.add(parts[0][0]+parts.at(-1)); set.add(parts[0][0]+'. '+parts.at(-1)); } return [...set].filter(Boolean); }
+    function holeCols(header){ const cols=[]; header.forEach((h,i)=>{ const m=/^Hole\s+(\d+)$/i.exec(clean(h)); if(m) cols.push({hole:Number(m[1]), index:i}); }); return cols.sort((a,b)=>a.hole-b.hole); }
+    function findHeaderNear(rows,start){ for(let i=start;i<Math.min(rows.length,start+4);i++) if((rows[i]||[]).includes('Hole 1') && (rows[i]||[]).includes('Hole 18')) return i; return -1; }
+    function findRowAfter(rows,start,pred,maxEx){ for(let i=start;i<Math.min(rows.length,maxEx);i++) if(pred(rows[i])) return i; return -1; }
+    function looksLikeAnotherTeeBlock(rows,index){ const r=rows[index]||[]; if(!r[0]||!r[1]) return false; const h=findHeaderNear(rows,index+1); return h>=0 && h<=index+3; }
+    function parseRoundBlocks(rows){
+      const result={ courseName:'', dateText:'', pars:{}, strokeIndexes:{}, teeTimes:[], playersWithScores:[] };
+      for(let i=0;i<rows.length;i++){ const row=rows[i]; if(isBlankRow(row)) continue; const headerIdx=findHeaderNear(rows,i+1); if(!row[0]||!row[1]||headerIdx<0||headerIdx>i+3) continue;
+        const header=rows[headerIdx]; const siIdx=findRowAfter(rows,headerIdx+1,r=>clean(r[0])==='S.I.',headerIdx+4); const parIdx=findRowAfter(rows,headerIdx+1,r=>clean(r[0])==='Par',headerIdx+5); if(siIdx<0||parIdx<0) continue;
+        result.courseName ||= row[0]; result.dateText ||= row[1]; result.teeTimes.push({courseName:row[0], timeText:row[1]});
+        const hcols=holeCols(header), outIdx=header.findIndex(h=>h==='Out'), inIdx=header.findIndex(h=>h==='In'), totalIdx=header.findIndex(h=>h==='Total');
+        hcols.forEach(({hole,index})=>{ const par=toNumber(rows[parIdx][index]); const si=toNumber(rows[siIdx][index]); if(par!==null) result.pars[hole]=par; if(si!==null) result.strokeIndexes[hole]=si; });
+        let current=null, j=parIdx+1;
+        while(j<rows.length){ const r=rows[j]; if(isBlankRow(r)){j++;continue;} if(isTopSection(r)||looksLikeAnotherTeeBlock(rows,j)) break;
+          if(clean(r[0])){ current={ id:norm(r[0]), name:clean(r[0]), tee:clean(r[1]), handicapText:clean(r[2]), handicap:parseHdcp(r[2]), holes:hcols.map(({hole,index})=>({hole,gross:toNumber(r[index]),par:result.pars[hole]??null,strokeIndex:result.strokeIndexes[hole]??null})), out:outIdx>=0?toNumber(r[outIdx]):null, in:inIdx>=0?toNumber(r[inIdx]):null, total:totalIdx>=0?toNumber(r[totalIdx]):null, statRows:[] }; result.playersWithScores.push(current); }
+          else if(current && clean(r[1])){ const values={}; hcols.forEach(({hole,index})=>values[hole]=toNumber(r[index])); current.statRows.push({label:clean(r[1]), holeValues:values, out:outIdx>=0?toNumber(r[outIdx]):null, in:inIdx>=0?toNumber(r[inIdx]):null, total:totalIdx>=0?toNumber(r[totalIdx]):null}); }
           j++;
-        }
-        i = j - 1;
-      }
-      return result;
-    }
-    function findHeaderNear(rows, start) {
-      for (let i = start; i < Math.min(rows.length, start + 4); i++) {
-        if ((rows[i] || []).includes('Hole 1') && (rows[i] || []).includes('Hole 18')) return i;
-      }
-      return -1;
-    }
-    function findRowAfter(rows, start, predicate, maxExclusive) {
-      for (let i = start; i < Math.min(rows.length, maxExclusive); i++) if (predicate(rows[i])) return i;
-      return -1;
-    }
-    function looksLikeAnotherTeeBlock(rows, index) {
-      const r = rows[index] || [];
-      if (!r[0] || !r[1]) return false;
-      const header = findHeaderNear(rows, index + 1);
-      return header >= 0 && header <= index + 3;
+        } i=j-1;
+      } return result;
     }
 
-    /**********************************************************************
-     * Score and money calculations.
-     **********************************************************************/
-
-    function getPlayer(pid) { return state.players.find(p => p.id === pid); }
-    function bestBallScore(team, area) {
-      const holes = holesForArea(area);
-      let total = 0;
-      const audit = [];
-      for (const hole of holes) {
-        const scores = team.map(pid => {
-          const p = getPlayer(pid);
-          const h = p?.holes?.find(x => Number(x.hole) === Number(hole));
-          return { pid, name: p?.name || 'Unknown', score: h?.gross ?? null };
-        });
-        const valid = scores.filter(s => Number.isFinite(Number(s.score)));
-        if (!valid.length || valid.length !== team.length) {
-          return { ok: false, total: null, audit, error: `Missing hole ${hole} score for ${teamLabel(team)}` };
-        }
-        const low = valid.reduce((a, b) => Number(a.score) <= Number(b.score) ? a : b);
-        total += Number(low.score);
-        audit.push({ hole, lowPlayer: low.name, lowScore: Number(low.score), scores });
-      }
-      return { ok: true, total, audit, error: '' };
+    function bestBallScore(team,area){
+      let total=0, audit=[];
+      for(const hole of holesForArea(area)){ const scores=team.map(pid=>{ const p=getPlayer(pid); const h=p?.holes?.find(x=>Number(x.hole)===Number(hole)); return {pid,name:p?.name||'Unknown',score:h?.gross??null}; });
+        const valid=scores.filter(s=>Number.isFinite(Number(s.score))); if(valid.length!==team.length) return {ok:false,total:null,error:`Missing hole ${hole} score for ${teamLabel(team)}`,audit};
+        const low=valid.reduce((a,b)=>Number(a.score)<=Number(b.score)?a:b); total += Number(low.score); audit.push({hole,lowPlayer:low.name,lowScore:Number(low.score),scores}); }
+      return {ok:true,total,audit,error:''};
     }
-
-    function calculateAll() {
-      const results = [];
-      const warnings = [];
-      const transfers = [];
-
-      for (const bet of state.bets) {
-        results.push(calculateMatchupBet(bet, 'Best Ball'));
-      }
-      for (const wheel of state.wheels) {
-        for (const m of wheel.matchups) {
-          results.push(calculateMatchupBet({ ...m, amount: wheel.amount, area: wheel.area, sourceId: wheel.id, sourceName: wheel.name }, 'Wheel'));
-        }
-      }
-      for (const custom of state.customBets) {
-        const amount = Number(custom.amount || 0);
-        if (!custom.winner || !custom.loser || amount <= 0) {
-          results.push({ id: custom.id, type: custom.type || 'Custom', label: custom.label || 'Custom Bet', status: 'error', error: 'Custom bet is missing winner, loser, or amount.', transfers: [], involved: [custom.winner, custom.loser].filter(Boolean) });
-        } else {
-          results.push({
-            id: custom.id,
-            type: custom.type || 'Custom',
-            label: `${custom.label || custom.type || 'Custom'}: ${playerName(custom.loser)} pays ${playerName(custom.winner)}`,
-            status: 'complete',
-            winnerTeam: [custom.winner],
-            loserTeam: [custom.loser],
-            amount,
-            transfers: [{ from: custom.loser, to: custom.winner, amount, source: custom.label || custom.type || 'Custom bet' }],
-            involved: [custom.winner, custom.loser]
-          });
-        }
-      }
-
-      for (const r of results) {
-        if (r.status === 'error') warnings.push(r.error);
-        for (const t of (r.transfers || [])) transfers.push(t);
-      }
-
-      const ledger = buildLedger(transfers);
-      const settlement = settleLedger(ledger);
-      const totals = buildTotalsByPlayer(transfers);
-      const output = { results, transfers, ledger, settlement, totals, warnings };
-      state.lastResults = output;
-      saveLocal();
-      return output;
+    function calculateAll(){
+      const results=[], transfers=[], warnings=[];
+      state.bets.forEach(b=>results.push(calculateMatchupBet(b,'Best Ball')));
+      state.wheels.forEach(w=>w.matchups.forEach(m=>results.push(calculateMatchupBet({...m, dollarsPerShot:w.dollarsPerShot, maxShots:w.maxShots, area:w.area, sourceId:w.id, sourceName:w.name}, 'Wheel'))));
+      state.customBets.forEach(c=>{ const amount=Number(c.amount||0); if(!c.winner||!c.loser||amount<=0) results.push({id:c.id,type:c.type||'Custom',label:c.label||'Custom',status:'error',error:'Manual bet is missing winner, payer, or amount.',transfers:[],involved:[c.winner,c.loser].filter(Boolean)}); else results.push({id:c.id,type:c.type||'Custom',label:`${c.label||c.type}: ${playerName(c.loser)} pays ${playerName(c.winner)}`,status:'complete',amount,transfers:[{from:c.loser,to:c.winner,amount,source:c.label||c.type||'Manual bet'}],involved:[c.winner,c.loser]}); });
+      results.forEach(r=>{ if(r.status==='error') warnings.push(r.error); (r.transfers||[]).forEach(t=>transfers.push(t)); });
+      const ledger=buildLedger(transfers), settlement=settleLedger(ledger), totals=buildTotalsByPlayer(transfers);
+      const output={results,transfers,ledger,settlement,totals,warnings}; state.lastResults=output; saveLocal(); return output;
     }
-
-    function calculateMatchupBet(bet, type) {
-      const amount = Number(bet.amount || 0);
-      const involved = [...bet.teamA, ...bet.teamB];
-      if (bet.teamA.length !== 2 || bet.teamB.length !== 2) {
-        return { id: bet.id, type, label: 'Invalid matchup', status: 'error', error: 'A best ball matchup must have two players vs two players.', transfers: [], involved };
-      }
-      if (amount <= 0) {
-        return { id: bet.id, type, label: `${teamLabel(bet.teamA)} vs ${teamLabel(bet.teamB)}`, status: 'error', error: 'Bet amount must be greater than zero.', transfers: [], involved };
-      }
-      const a = bestBallScore(bet.teamA, bet.area);
-      const b = bestBallScore(bet.teamB, bet.area);
-      if (!a.ok || !b.ok) {
-        return { id: bet.id, type, label: `${teamLabel(bet.teamA)} vs ${teamLabel(bet.teamB)}`, status: 'error', error: a.error || b.error, transfers: [], involved };
-      }
-      const strokesA = Number(bet.strokesA || 0);
-      const strokesB = Number(bet.strokesB || 0);
-      const netA = a.total - strokesA;
-      const netB = b.total - strokesB;
-      const label = `${type}: ${teamLabel(bet.teamA)} (${a.total}${strokesA ? ', net ' + netA : ''}) vs ${teamLabel(bet.teamB)} (${b.total}${strokesB ? ', net ' + netB : ''}) - ${areaLabel(bet.area)}`;
-
-      if (netA === netB) {
-        return { id: bet.id, type, label, status: 'push', teamAScore: a.total, teamBScore: b.total, netA, netB, amount, transfers: [], involved };
-      }
-
-      const winnerTeam = netA < netB ? bet.teamA : bet.teamB;
-      const loserTeam = netA < netB ? bet.teamB : bet.teamA;
-      const transfers = splitTeamTotal(loserTeam, winnerTeam, amount, label);
-      return { id: bet.id, type, label, status: 'complete', teamAScore: a.total, teamBScore: b.total, netA, netB, amount, winnerTeam, loserTeam, transfers, involved };
+    function calculateMatchupBet(bet,type){
+      const dps = Number(bet.dollarsPerShot ?? bet.amount ?? 3);
+      const maxShots = Number(bet.maxShots ?? 7);
+      const involved=[...bet.teamA,...bet.teamB];
+      if(bet.teamA.length!==2||bet.teamB.length!==2) return {id:bet.id,type,label:'Invalid matchup',status:'error',error:'A matchup must have two players vs two players.',transfers:[],involved};
+      if(dps<=0) return {id:bet.id,type,label:`${teamLabel(bet.teamA)} vs ${teamLabel(bet.teamB)}`,status:'error',error:'Dollars per shot must be greater than zero.',transfers:[],involved};
+      const a=bestBallScore(bet.teamA,bet.area), b=bestBallScore(bet.teamB,bet.area); if(!a.ok||!b.ok) return {id:bet.id,type,label:`${teamLabel(bet.teamA)} vs ${teamLabel(bet.teamB)}`,status:'error',error:a.error||b.error,transfers:[],involved};
+      const strokesA=Number(bet.strokesA||0), strokesB=Number(bet.strokesB||0), netA=a.total-strokesA, netB=b.total-strokesB;
+      const margin=Math.abs(netA-netB), paidShots=Math.min(margin, maxShots), perPersonAmount = paidShots * dps;
+      const label=`${type}: ${teamLabel(bet.teamA)} (${a.total}${strokesA?', net '+netA:''}) vs ${teamLabel(bet.teamB)} (${b.total}${strokesB?', net '+netB:''}) - ${areaLabel(bet.area)} - ${paidShots} shots x ${money(dps)}`;
+      if(netA===netB) return {id:bet.id,type,label,status:'push',teamAScore:a.total,teamBScore:b.total,netA,netB,margin,paidShots,dollarsPerShot:dps,maxShots,transfers:[],involved};
+      const winnerTeam=netA<netB?bet.teamA:bet.teamB, loserTeam=netA<netB?bet.teamB:bet.teamA;
+      const transfers = pairTeamPayments(loserTeam, winnerTeam, perPersonAmount, label);
+      return {id:bet.id,type,label,status:'complete',teamAScore:a.total,teamBScore:b.total,netA,netB,margin,paidShots,dollarsPerShot:dps,maxShots,perPersonAmount,winnerTeam,loserTeam,transfers,involved};
     }
-
-    function splitTeamTotal(losers, winners, amount, source) {
-      const each = amount / (losers.length * winners.length);
-      const transfers = [];
-      losers.forEach(from => winners.forEach(to => transfers.push({ from, to, amount: each, source })));
-      return transfers;
+    function pairTeamPayments(losers,winners,amount,source){
+      // Position-based payout: loser 1 pays winner 1, loser 2 pays winner 2.
+      // Example: Zack/Dad beat Clay/Keith by 7 at $3 max 7. Clay pays Zack $21 and Keith pays Dad $21.
+      return losers.map((from,idx)=>({from,to:winners[idx] || winners[0],amount,source}));
     }
+    function buildLedger(transfers){ const ledger={}; state.players.forEach(p=>ledger[p.id]=0); transfers.forEach(t=>{ ledger[t.from]=(ledger[t.from]||0)-Number(t.amount||0); ledger[t.to]=(ledger[t.to]||0)+Number(t.amount||0); }); return ledger; }
+    function buildTotalsByPlayer(transfers){ const totals={}; state.players.forEach(p=>totals[p.id]={won:0,lost:0,net:0}); transfers.forEach(t=>{ totals[t.from] ||= {won:0,lost:0,net:0}; totals[t.to] ||= {won:0,lost:0,net:0}; totals[t.from].lost += Number(t.amount||0); totals[t.to].won += Number(t.amount||0); }); Object.keys(totals).forEach(pid=>totals[pid].net=totals[pid].won-totals[pid].lost); return totals; }
+    function settleLedger(ledger){ const payers=Object.entries(ledger).filter(([,v])=>v<-0.005).map(([pid,v])=>({pid,amount:-v})).sort((a,b)=>b.amount-a.amount), receivers=Object.entries(ledger).filter(([,v])=>v>0.005).map(([pid,v])=>({pid,amount:v})).sort((a,b)=>b.amount-a.amount), out=[]; let i=0,j=0; while(i<payers.length&&j<receivers.length){ const amt=Math.min(payers[i].amount,receivers[j].amount); if(amt>0.005) out.push({from:payers[i].pid,to:receivers[j].pid,amount:Math.round(amt*100)/100}); payers[i].amount-=amt; receivers[j].amount-=amt; if(payers[i].amount<=0.005)i++; if(receivers[j].amount<=0.005)j++; } return out; }
 
-    function buildLedger(transfers) {
-      const ledger = {};
-      state.players.forEach(p => ledger[p.id] = 0);
-      transfers.forEach(t => {
-        ledger[t.from] = (ledger[t.from] || 0) - Number(t.amount || 0);
-        ledger[t.to] = (ledger[t.to] || 0) + Number(t.amount || 0);
-      });
-      return ledger;
-    }
-
-    function buildTotalsByPlayer(transfers) {
-      const totals = {};
-      state.players.forEach(p => totals[p.id] = { won: 0, lost: 0, net: 0 });
-      transfers.forEach(t => {
-        if (!totals[t.from]) totals[t.from] = { won: 0, lost: 0, net: 0 };
-        if (!totals[t.to]) totals[t.to] = { won: 0, lost: 0, net: 0 };
-        totals[t.from].lost += Number(t.amount || 0);
-        totals[t.to].won += Number(t.amount || 0);
-      });
-      Object.keys(totals).forEach(pid => totals[pid].net = totals[pid].won - totals[pid].lost);
-      return totals;
-    }
-
-    function settleLedger(ledger) {
-      const payers = Object.entries(ledger).filter(([, v]) => v < -0.005).map(([pid, v]) => ({ pid, amount: -v })).sort((a, b) => b.amount - a.amount);
-      const receivers = Object.entries(ledger).filter(([, v]) => v > 0.005).map(([pid, v]) => ({ pid, amount: v })).sort((a, b) => b.amount - a.amount);
-      const out = [];
-      let i = 0, j = 0;
-      while (i < payers.length && j < receivers.length) {
-        const amt = Math.min(payers[i].amount, receivers[j].amount);
-        if (amt > 0.005) out.push({ from: payers[i].pid, to: receivers[j].pid, amount: Math.round(amt * 100) / 100 });
-        payers[i].amount -= amt;
-        receivers[j].amount -= amt;
-        if (payers[i].amount <= 0.005) i++;
-        if (receivers[j].amount <= 0.005) j++;
-      }
-      return out;
-    }
-
-    /**********************************************************************
-     * Sample data.
-     **********************************************************************/
-
-    function loadSampleRound() {
-      const samplePlayers = [
-        ['zack-deal', 'Zack Deal', 2.9, 'Black tee', [4,5,4,4,3,5,4,3,4,4,3,5,4,4,3,5,4,4]],
-        ['brad-deal', 'Brad Deal', 9.2, 'Black tee', [5,5,4,5,3,6,4,4,4,5,3,5,5,4,4,6,4,5]],
-        ['clay', 'Clay', 7.4, 'Black tee', [4,6,4,4,4,5,5,3,5,4,4,5,4,5,3,5,5,4]],
-        ['ruben', 'Ruben', 8.1, 'Black tee', [5,5,5,4,3,5,4,4,5,5,3,6,4,4,3,5,4,5]],
-        ['gilmer', 'Gilmer', 10.0, 'Black tee', [5,6,4,5,4,6,5,3,4,5,4,5,5,4,4,6,5,4]],
-        ['dawson', 'Dawson', 6.7, 'Black tee', [4,5,5,4,3,5,4,3,5,4,3,5,4,5,3,5,4,4]],
-        ['dean', 'Dean', 11.1, 'Black tee', [5,6,5,5,3,6,5,4,5,5,4,6,5,5,4,6,5,5]],
-        ['waters', 'Waters', 12.2, 'Black tee', [5,6,4,5,4,6,5,4,5,5,4,5,5,5,4,6,5,5]],
-      ];
-      Object.assign(state, createEmptyState());
-      state.round.title = 'Sample Mill Creek Skins';
-      state.round.dateText = 'Aug 3 2025 9:00 AM';
-      state.round.courseName = 'Mill Creek Golf Club';
-      state.round.pars = { ...defaultPars };
-      state.players = samplePlayers.map(([pid, name, handicap, tee, scores]) => ({
-        id: pid,
-        name,
-        handicap,
-        handicapText: String(handicap),
-        tee,
-        aliases: buildAliases(name),
-        holes: scores.map((gross, i) => ({ hole: i + 1, gross, par: defaultPars[i + 1], strokeIndex: null })),
-        out: scores.slice(0, 9).reduce((a, b) => a + b, 0),
-        in: scores.slice(9).reduce((a, b) => a + b, 0),
-        total: scores.reduce((a, b) => a + b, 0),
-        statRows: [],
-      }));
-      state.bets = [{ id: id(), teamA: ['zack-deal', 'brad-deal'], teamB: ['clay', 'ruben'], area: 'total', amount: 20, strokesA: 0, strokesB: 0 }];
-      state.wheels = [];
-      state.customBets = [];
-      state.warnings = [];
-      saveLocal();
-      render();
-    }
-
-    /**********************************************************************
-     * UI rendering.
-     **********************************************************************/
-
-    function render() {
-      const results = calculateAll();
-      app.innerHTML = `
-        <div class="max-w-6xl mx-auto px-4 py-4 md:py-8 safe-bottom">
-          <header class="mb-4 md:mb-6">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-              <div>
-                <p class="text-sm font-black text-green-800 dark:text-green-300 uppercase tracking-wide">Golf Bet Manager</p>
-                <h1 class="text-3xl md:text-5xl font-black tracking-tight">Weekend golf bets, cleaned up.</h1>
-                <p class="text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">Upload Squabbit, build best ball and wheel bets, calculate who owes who, then download player PDFs.</p>
-              </div>
-              <div class="grid grid-cols-2 gap-2 md:flex">
-                <button class="btn btn-secondary" onclick="loadSampleRound()">Load Sample</button>
-                <button class="btn btn-ghost" onclick="saveNamedRound()">Save Round</button>
-              </div>
-            </div>
-          </header>
-
-          ${renderNav()}
-          ${renderWarnings(results)}
-          ${renderActiveSection(results)}
-        </div>
-      `;
-      initFilePonds();
-      saveLocal();
-    }
-
-    function renderNav() {
-      const steps = [
-        ['dashboard', 'Dashboard'], ['upload', 'Upload CSV'], ['players', 'Players'], ['betsheet', 'Bet Sheet'],
-        ['bestball', 'Best Ball'], ['wheel', 'Wheel'], ['custom', 'Manual Bets'], ['results', 'Results'], ['data', 'Save / Backup']
-      ];
-      return `<nav class="card p-2 mb-4 sticky top-0 z-20 bg-white/95 backdrop-blur dark:bg-[#0f1f15]/95">
-        <div class="flex gap-2 overflow-x-auto pb-1">
-          ${steps.map(([key, label]) => `<button class="step-link btn btn-ghost whitespace-nowrap ${activeSection === key ? 'active' : ''}" onclick="setSection('${key}')">${label}</button>`).join('')}
-        </div>
-      </nav>`;
-    }
-
-    function renderWarnings(results) {
-      const warnings = [...(state.warnings || []), ...(results.warnings || [])].filter(Boolean);
-      if (!warnings.length) return '';
-      return `<section class="card p-4 mb-4 border-amber-200 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-900">
-        <h2 class="font-black text-amber-900 dark:text-amber-200 mb-2">Warnings to review</h2>
-        <ul class="list-disc pl-5 text-sm text-amber-900 dark:text-amber-100 space-y-1">${warnings.slice(0, 8).map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
-        ${warnings.length > 8 ? `<p class="text-xs mt-2 text-amber-800">${warnings.length - 8} more warnings hidden.</p>` : ''}
-      </section>`;
-    }
-
-    function renderActiveSection(results) {
-      if (activeSection === 'upload') return renderUpload();
-      if (activeSection === 'players') return renderPlayers();
-      if (activeSection === 'betsheet') return renderBetSheet();
-      if (activeSection === 'bestball') return renderBestBall();
-      if (activeSection === 'wheel') return renderWheel();
-      if (activeSection === 'custom') return renderCustom();
-      if (activeSection === 'results') return renderResults(results);
-      if (activeSection === 'data') return renderDataTools();
-      return renderDashboard(results);
-    }
-
-    function setSection(section) { activeSection = section; render(); }
-
-    function renderDashboard(results) {
-      const scoreCount = state.players.filter(p => p.holes && p.holes.length).length;
-      return `<main class="grid md:grid-cols-3 gap-4">
-        ${statCard('Players', state.players.length, 'Loaded from Squabbit or sample')}
-        ${statCard('Players with scores', scoreCount, 'Needed before best ball settles')}
-        ${statCard('Final transfers', results.settlement.length, 'Consolidated payment lines')}
-        <section class="card p-5 md:col-span-2">
-          <h2 class="text-xl font-black mb-3">Round setup</h2>
-          <div class="grid md:grid-cols-3 gap-3">
-            <label class="block"><span class="text-sm font-bold">Round name</span><input class="input mt-1" value="${escapeHtml(state.round.title)}" oninput="state.round.title=this.value; saveLocal()"></label>
-            <label class="block"><span class="text-sm font-bold">Date / tee time</span><input class="input mt-1" value="${escapeHtml(state.round.dateText)}" oninput="state.round.dateText=this.value; saveLocal()"></label>
-            <label class="block"><span class="text-sm font-bold">Course</span><input class="input mt-1" value="${escapeHtml(state.round.courseName)}" oninput="state.round.courseName=this.value; saveLocal()"></label>
-          </div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">
-            <button class="btn btn-primary" onclick="setSection('upload')">Upload Squabbit</button>
-            <button class="btn btn-secondary" onclick="setSection('bestball')">Add Best Ball</button>
-            <button class="btn btn-secondary" onclick="setSection('wheel')">Build Wheel</button>
-            <button class="btn btn-ghost" onclick="setSection('results')">View Results</button>
-          </div>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Phone app setup</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-2"><b>iPhone:</b> Open this site in Safari, tap Share, then Add to Home Screen.</p>
-          <p class="text-sm text-slate-600 dark:text-slate-300"><b>Android:</b> Open in Chrome, tap the three dots, then Add to Home Screen or Install App.</p>
-        </section>
-        <section class="card p-5 md:col-span-3">
-          <h2 class="text-xl font-black mb-3">Quick settlement</h2>
-          ${renderSettlementList(results)}
-        </section>
-      </main>`;
-    }
-
-    function statCard(title, value, subtitle) {
-      return `<section class="card p-5"><p class="text-sm font-black text-green-800 dark:text-green-300 uppercase">${title}</p><p class="text-4xl font-black mt-1">${value}</p><p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${subtitle}</p></section>`;
-    }
-
-    function renderUpload() {
-      return `<main class="grid md:grid-cols-2 gap-4">
-        <section class="card p-5">
-          <h2 class="text-2xl font-black mb-2">Upload Squabbit CSV</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">This uses FilePond so phone uploads work better than a basic file button. New upload replaces the current Squabbit data.</p>
-          <input type="file" id="csvPond" accept=".csv,text/csv" />
-          <div class="mt-4 flex flex-wrap gap-2">
-            <button class="btn btn-secondary" onclick="loadSampleRound()">Load Sample Round</button>
-            <button class="btn btn-danger" onclick="clearCurrentRound()">Clear Current Round</button>
-          </div>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Current import</h2>
-          <p><b>File:</b> ${escapeHtml(state.round.uploadedFileName || 'No file uploaded')}</p>
-          <p><b>Round:</b> ${escapeHtml(state.round.title || 'Not set')}</p>
-          <p><b>Date:</b> ${escapeHtml(state.round.dateText || 'Not set')}</p>
-          <p><b>Course:</b> ${escapeHtml(state.round.courseName || 'Not set')}</p>
-          <p class="mt-2"><b>Sections found:</b> ${(state.round.rawSectionsFound || []).map(s => `<span class="pill bg-green-100 text-green-900 mr-1">${escapeHtml(s)}</span>`).join('') || 'None yet'}</p>
-        </section>
-      </main>`;
-    }
-
-    function renderPlayers() {
-      return `<main class="space-y-4">
-        <section class="card p-5">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
-            <div>
-              <h2 class="text-2xl font-black">Players and nicknames</h2>
-              <p class="text-sm text-slate-600 dark:text-slate-300">Edit aliases so handwritten bets like ZD, Deal, or last names can match the right player.</p>
-            </div>
-            <button class="btn btn-secondary" onclick="addBlankPlayer()">Add Player</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Hdcp</th><th>Tee</th><th>Total</th><th>Aliases</th><th></th></tr></thead>
-              <tbody>
-                ${state.players.map(p => `<tr>
-                  <td><input class="input min-w-[150px]" value="${escapeHtml(p.name)}" onchange="updatePlayer('${p.id}', 'name', this.value)"></td>
-                  <td><input class="input w-24" value="${escapeHtml(p.handicapText ?? p.handicap ?? '')}" onchange="updatePlayer('${p.id}', 'handicapText', this.value); updatePlayer('${p.id}', 'handicap', parseFloat(this.value.replace('+','')) || null)"></td>
-                  <td><input class="input min-w-[110px]" value="${escapeHtml(p.tee || '')}" onchange="updatePlayer('${p.id}', 'tee', this.value)"></td>
-                  <td>${p.total ?? ''}</td>
-                  <td><input class="input min-w-[220px]" value="${escapeHtml((p.aliases || []).join(', '))}" onchange="updateAliases('${p.id}', this.value)"></td>
-                  <td><button class="btn btn-danger" onclick="removePlayer('${p.id}')">Remove</button></td>
-                </tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Course pars</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-3">Mill Creek par 5s are 2, 6, 12, and 16. You can edit every par below.</p>
-          <div class="grid grid-cols-3 md:grid-cols-9 gap-2">
-            ${Array.from({length:18}, (_,i) => i+1).map(h => `<label class="block"><span class="text-xs font-bold">Hole ${h}</span><input class="input mt-1" type="number" value="${state.round.pars[h] || ''}" onchange="state.round.pars[${h}]=Number(this.value)||0; saveLocal()"></label>`).join('')}
-          </div>
-        </section>
-      </main>`;
-    }
-
-    function renderBetSheet() {
-      return `<main class="grid md:grid-cols-2 gap-4">
-        <section class="card p-5">
-          <h2 class="text-2xl font-black mb-2">Upload bet sheet</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Upload a PDF or image of the handwritten sheet. This first version lets you preview it and manually enter the bets cleanly.</p>
-          <input type="file" id="betSheetPond" accept="image/*,.pdf,application/pdf" />
-          <label class="block mt-4"><span class="text-sm font-bold">Deciphered notes / rows</span><textarea class="input mt-1 min-h-[180px]" oninput="state.betSheet.notes=this.value; saveLocal()">${escapeHtml(state.betSheet.notes || '')}</textarea></label>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Preview</h2>
-          ${state.betSheet.fileName ? `<p class="font-bold mb-3">${escapeHtml(state.betSheet.fileName)}</p>` : '<p>No bet sheet uploaded yet.</p>'}
-          ${state.betSheet.dataUrl && state.betSheet.fileType.startsWith('image/') ? `<img src="${state.betSheet.dataUrl}" class="rounded-2xl border max-h-[520px] object-contain w-full" />` : ''}
-          ${state.betSheet.dataUrl && state.betSheet.fileType.includes('pdf') ? `<iframe src="${state.betSheet.dataUrl}" class="w-full h-[520px] rounded-2xl border"></iframe>` : ''}
-        </section>
-      </main>`;
-    }
-
-    function renderBestBall() {
-      return `<main class="space-y-4">
-        <section class="card p-5">
-          <h2 class="text-2xl font-black mb-3">Add 2v2 best ball bet</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Bet amount is treated as total team bet. Example: $20 team bet in 2v2 means each losing player pays each winning player $5.</p>
-          <div class="grid md:grid-cols-4 gap-3">
-            <label><span class="text-sm font-bold">Team A player 1</span><select id="bbA1" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Team A player 2</span><select id="bbA2" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Team B player 1</span><select id="bbB1" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Team B player 2</span><select id="bbB2" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Side</span><select id="bbArea" class="input mt-1"><option value="total">Total 18</option><option value="front">Front 9</option><option value="back">Back 9</option></select></label>
-            <label><span class="text-sm font-bold">Bet amount</span><input id="bbAmount" class="input mt-1" type="number" min="0" step="0.01" value="20"></label>
-            <label><span class="text-sm font-bold">Shots Team A</span><input id="bbStrokesA" class="input mt-1" type="number" step="0.5" value="0"></label>
-            <label><span class="text-sm font-bold">Shots Team B</span><input id="bbStrokesB" class="input mt-1" type="number" step="0.5" value="0"></label>
-          </div>
-          <button class="btn btn-primary mt-4 w-full md:w-auto" onclick="addBestBallBet()">Save Best Ball Bet</button>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Saved best ball bets</h2>
-          ${renderBetTable()}
-        </section>
-      </main>`;
-    }
-
-    function renderBetTable() {
-      if (!state.bets.length) return '<p>No best ball bets saved yet.</p>';
-      return `<div class="table-wrap"><table><thead><tr><th>Matchup</th><th>Side</th><th>Amount</th><th>Shots</th><th></th></tr></thead><tbody>
-        ${state.bets.map(b => `<tr><td>${teamLabel(b.teamA)} vs ${teamLabel(b.teamB)}</td><td>${areaLabel(b.area)}</td><td>${money(b.amount)}</td><td>A ${b.strokesA || 0} / B ${b.strokesB || 0}</td><td><button class="btn btn-danger" onclick="removeBet('${b.id}')">Remove</button></td></tr>`).join('')}
-      </tbody></table></div>`;
-    }
-
-    function renderWheel() {
-      return `<main class="space-y-4">
-        <section class="card p-5">
-          <h2 class="text-2xl font-black mb-3">Build wheel bet</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">Choose a 2-man anchor team, then select the pool they are wheeling against. The app blocks duplicate team matchups.</p>
-          <div class="grid md:grid-cols-4 gap-3">
-            <label><span class="text-sm font-bold">Wheel name</span><input id="wheelName" class="input mt-1" value="Weekend Wheel"></label>
-            <label><span class="text-sm font-bold">Anchor 1</span><select id="wheelA1" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Anchor 2</span><select id="wheelA2" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Amount</span><input id="wheelAmount" class="input mt-1" type="number" min="0" step="0.01" value="20"></label>
-            <label><span class="text-sm font-bold">Side</span><select id="wheelArea" class="input mt-1"><option value="total">Total 18</option><option value="front">Front 9</option><option value="back">Back 9</option></select></label>
-          </div>
-          <div class="mt-4">
-            <p class="font-black mb-2">Pool of players to wheel against</p>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-2">${state.players.map(p => `<label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200 dark:border-slate-700"><input type="checkbox" class="wheelPool" value="${p.id}"><span>${escapeHtml(p.name)}</span></label>`).join('')}</div>
-          </div>
-          <div class="mt-4 flex flex-wrap gap-2"><button class="btn btn-secondary" onclick="previewWheel()">Preview Wheel</button><button class="btn btn-primary" onclick="saveWheel()">Save Wheel</button></div>
-          <div id="wheelPreviewBox" class="mt-4">${renderWheelPreview()}</div>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Saved wheels</h2>
-          ${renderSavedWheels()}
-        </section>
-      </main>`;
-    }
-
-    function renderWheelPreview() {
-      if (!wheelPreview.length) return '<p class="text-sm text-slate-600 dark:text-slate-300">Preview will show here before saving.</p>';
-      return `<div class="rounded-2xl border p-3"><p class="font-black mb-2">Preview matchups</p>${wheelPreview.map((m, idx) => `<div class="flex items-center justify-between gap-2 border-b py-2"><span>${teamLabel(m.teamA)} vs ${teamLabel(m.teamB)}</span><button class="btn btn-danger py-2" onclick="removeWheelPreview(${idx})">Remove</button></div>`).join('')}</div>`;
-    }
-
-    function renderSavedWheels() {
-      if (!state.wheels.length) return '<p>No wheels saved yet.</p>';
-      return state.wheels.map(w => `<div class="rounded-2xl border p-3 mb-3"><div class="flex items-center justify-between gap-3"><div><p class="font-black">${escapeHtml(w.name)}</p><p class="text-sm text-slate-600 dark:text-slate-300">${w.matchups.length} matchups · ${areaLabel(w.area)} · ${money(w.amount)}</p></div><button class="btn btn-danger" onclick="removeWheel('${w.id}')">Remove</button></div><div class="mt-2 text-sm">${w.matchups.map(m => `<p>${teamLabel(m.teamA)} vs ${teamLabel(m.teamB)}</p>`).join('')}</div></div>`).join('');
-    }
-
-    function renderCustom() {
-      return `<main class="space-y-4">
-        <section class="card p-5">
-          <h2 class="text-2xl font-black mb-3">Manual bets</h2>
-          <div class="grid md:grid-cols-5 gap-3">
-            <label><span class="text-sm font-bold">Type</span><select id="customType" class="input mt-1"><option>Custom</option><option>Skins</option><option>Twos club</option><option>Strokeplay</option></select></label>
-            <label><span class="text-sm font-bold">Winner</span><select id="customWinner" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Loser / payer</span><select id="customLoser" class="input mt-1">${playerOptions()}</select></label>
-            <label><span class="text-sm font-bold">Amount</span><input id="customAmount" class="input mt-1" type="number" min="0" step="0.01" value="10"></label>
-            <label><span class="text-sm font-bold">Label</span><input id="customLabel" class="input mt-1" placeholder="Closest to pin, skins, twos..."></label>
-          </div>
-          <button class="btn btn-primary mt-4" onclick="addCustomBet()">Save Manual Bet</button>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Saved manual bets</h2>
-          ${renderCustomTable()}
-        </section>
-      </main>`;
-    }
-
-    function renderCustomTable() {
-      if (!state.customBets.length) return '<p>No manual bets saved yet.</p>';
-      return `<div class="table-wrap"><table><thead><tr><th>Type</th><th>Winner</th><th>Payer</th><th>Amount</th><th>Label</th><th></th></tr></thead><tbody>${state.customBets.map(b => `<tr><td>${escapeHtml(b.type)}</td><td>${playerName(b.winner)}</td><td>${playerName(b.loser)}</td><td>${money(b.amount)}</td><td>${escapeHtml(b.label || '')}</td><td><button class="btn btn-danger" onclick="removeCustomBet('${b.id}')">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
-    }
-
-    function renderResults(results) {
-      return `<main class="space-y-4">
-        <section class="card p-5">
-          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3">
-            <div><h2 class="text-2xl font-black">Final results</h2><p class="text-sm text-slate-600 dark:text-slate-300">Everything below is traceable back to a saved bet or wheel matchup.</p></div>
-            <div class="flex flex-wrap gap-2"><button class="btn btn-primary" onclick="downloadGroupPdf()">Download Full Group PDF</button><button class="btn btn-secondary" onclick="downloadAllPlayerPdfs()">Download Each Player PDF</button></div>
-          </div>
-          ${renderSettlementList(results)}
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Player totals</h2>
-          ${renderTotalsTable(results)}
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">Bet audit</h2>
-          ${renderResultsTable(results)}
-        </section>
-      </main>`;
-    }
-
-    function renderSettlementList(results) {
-      if (!results.settlement.length) return '<p>No payments owed yet, or all bets are pushed/unresolved.</p>';
-      return `<div class="grid md:grid-cols-2 gap-2">${results.settlement.map(s => `<div class="p-3 rounded-2xl bg-green-50 border border-green-200 dark:bg-green-950/20 dark:border-green-900"><b>${playerName(s.from)}</b> pays <b>${playerName(s.to)}</b> <span class="font-black">${money(s.amount)}</span></div>`).join('')}</div>`;
-    }
-
-    function renderTotalsTable(results) {
-      return `<div class="table-wrap"><table><thead><tr><th>Player</th><th>Won</th><th>Lost</th><th>Net</th><th>Download</th></tr></thead><tbody>${state.players.map(p => {
-        const t = results.totals[p.id] || { won: 0, lost: 0, net: 0 };
-        return `<tr><td class="font-bold">${escapeHtml(p.name)}</td><td>${money(t.won)}</td><td>${money(t.lost)}</td><td class="font-black ${t.net >= 0 ? 'text-green-700 dark:text-green-300' : 'text-red-700 dark:text-red-300'}">${money(t.net)}</td><td><button class="btn btn-secondary" onclick="downloadPlayerPdf('${p.id}')">Player PDF</button></td></tr>`;
-      }).join('')}</tbody></table></div>`;
-    }
-
-    function renderResultsTable(results) {
-      if (!results.results.length) return '<p>No calculated bets yet.</p>';
-      return `<div class="space-y-2">${results.results.map(r => `<div class="rounded-2xl border p-3 ${r.status === 'error' ? 'border-red-200 bg-red-50 dark:bg-red-950/20 dark:border-red-900' : ''}"><div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2"><p class="font-black">${escapeHtml(r.label)}</p><span class="pill ${r.status === 'complete' ? 'bg-green-100 text-green-900' : r.status === 'push' ? 'bg-slate-100 text-slate-700' : 'bg-red-100 text-red-900'}">${escapeHtml(r.status)}</span></div>${r.error ? `<p class="text-sm text-red-700 dark:text-red-200 mt-1">${escapeHtml(r.error)}</p>` : ''}${r.transfers?.length ? `<div class="text-sm mt-2">${r.transfers.map(t => `<p>${playerName(t.from)} pays ${playerName(t.to)} ${money(t.amount)}</p>`).join('')}</div>` : ''}</div>`).join('')}</div>`;
-    }
-
-    function renderDataTools() {
-      return `<main class="grid md:grid-cols-2 gap-4">
-        <section class="card p-5">
-          <h2 class="text-2xl font-black mb-3">Save and backup</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-            <button class="btn btn-primary" onclick="saveNamedRound()">Save Round</button>
-            <button class="btn btn-secondary" onclick="loadNamedRound()">Load Saved Round</button>
-            <button class="btn btn-ghost" onclick="exportJsonBackup()">Export JSON Backup</button>
-            <button class="btn btn-danger" onclick="clearCurrentRound()">Clear Current Round</button>
-          </div>
-          <label class="block mt-4"><span class="text-sm font-bold">Import JSON backup</span><input id="jsonBackupInput" class="input mt-1" type="file" accept="application/json,.json" onchange="importJsonBackup(this.files[0])"></label>
-        </section>
-        <section class="card p-5">
-          <h2 class="text-xl font-black mb-3">GitHub Pages setup</h2>
-          <ol class="list-decimal pl-5 text-sm space-y-2 text-slate-700 dark:text-slate-300">
-            <li>Create a new GitHub repository.</li>
-            <li>Add this file as <b>index.html</b>.</li>
-            <li>Go to Settings, then Pages.</li>
-            <li>Choose Deploy from branch, select main, then root.</li>
-            <li>Open the GitHub Pages link on your phone.</li>
-          </ol>
-        </section>
-      </main>`;
-    }
-
-    /**********************************************************************
-     * UI actions.
-     **********************************************************************/
-
-    function initFilePonds() {
-      const csvEl = document.getElementById('csvPond');
-      if (csvEl && !csvEl.dataset.ponded && window.FilePond) {
-        csvEl.dataset.ponded = 'true';
-        FilePond.create(csvEl, { allowMultiple: false, labelIdle: 'Drop Squabbit CSV or <span class="filepond--label-action">Browse</span>' })
-          .on('addfile', async (err, fileItem) => {
-            if (err) return;
-            const text = await fileItem.file.text();
-            const imported = parseSquabbitCsv(text, fileItem.file.name);
-            Object.assign(state, imported);
-            activeSection = 'players';
-            saveLocal();
-            render();
-          });
-      }
-      const betEl = document.getElementById('betSheetPond');
-      if (betEl && !betEl.dataset.ponded && window.FilePond) {
-        betEl.dataset.ponded = 'true';
-        FilePond.create(betEl, { allowMultiple: false, labelIdle: 'Drop bet sheet PDF/image or <span class="filepond--label-action">Browse</span>' })
-          .on('addfile', (err, fileItem) => {
-            if (err) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-              state.betSheet.fileName = fileItem.file.name;
-              state.betSheet.fileType = fileItem.file.type || '';
-              state.betSheet.dataUrl = reader.result;
-              saveLocal();
-              render();
-            };
-            reader.readAsDataURL(fileItem.file);
-          });
-      }
-    }
-
-    function updatePlayer(pid, field, value) {
-      const p = getPlayer(pid);
-      if (!p) return;
-      p[field] = value;
-      if (field === 'name') {
-        p.id = p.id || norm(value);
-        if (!p.aliases || !p.aliases.length) p.aliases = buildAliases(value);
-      }
-      saveLocal();
-    }
-    function updateAliases(pid, value) {
-      const p = getPlayer(pid);
-      if (!p) return;
-      p.aliases = value.split(',').map(clean).filter(Boolean);
-      saveLocal();
-    }
-    function addBlankPlayer() {
-      const newId = id();
-      state.players.push({ id: newId, name: 'New Player', aliases: ['New Player'], holes: [], statRows: [] });
+    function loadSampleRound(){
+      const sample=[['zack-deal','Zack Deal',2.9,'Black tee',[4,5,4,4,3,5,4,3,4,4,3,5,4,4,3,5,4,4]],['brad-deal','Dad',9.2,'Black tee',[5,5,4,5,3,6,4,4,4,5,3,5,5,4,4,6,4,5]],['clay','Clay',7.4,'Black tee',[5,6,5,5,4,6,5,4,5,5,4,6,5,5,4,6,5,5]],['keith','Keith',10.1,'Black tee',[5,6,5,5,4,6,5,4,5,5,4,6,5,5,4,6,5,5]],['ruben','Ruben',8.1,'Black tee',[5,5,5,4,3,5,4,4,5,5,3,6,4,4,3,5,4,5]],['gilmer','Gilmer',10,'Black tee',[5,6,4,5,4,6,5,3,4,5,4,5,5,4,4,6,5,4]]];
+      state=createEmptyState(); state.round.title='Sample Mill Creek Wheel'; state.round.dateText='Today'; state.round.courseName='Mill Creek Golf Club';
+      state.players=sample.map(([pid,name,handicap,tee,scores])=>({id:pid,name,handicap,handicapText:String(handicap),tee,aliases:buildAliases(name),holes:scores.map((gross,i)=>({hole:i+1,gross,par:defaultPars[i+1]})),out:scores.slice(0,9).reduce((a,b)=>a+b,0),in:scores.slice(9).reduce((a,b)=>a+b,0),total:scores.reduce((a,b)=>a+b,0),statRows:[]}));
+      state.bets=[{id:id(),teamA:['zack-deal','brad-deal'],teamB:['clay','keith'],area:'total',dollarsPerShot:3,maxShots:7,strokesA:0,strokesB:0}];
       saveLocal(); render();
     }
-    function removePlayer(pid) {
-      if (!confirm('Remove this player? Bets using this player may become invalid.')) return;
-      state.players = state.players.filter(p => p.id !== pid);
-      saveLocal(); render();
-    }
-    function addBestBallBet() {
-      const teamA = [document.getElementById('bbA1').value, document.getElementById('bbA2').value].filter(Boolean);
-      const teamB = [document.getElementById('bbB1').value, document.getElementById('bbB2').value].filter(Boolean);
-      const all = [...teamA, ...teamB];
-      if (teamA.length !== 2 || teamB.length !== 2 || new Set(all).size !== 4) return alert('Pick 4 different players for a 2v2 bet.');
-      const key = matchupKey(teamA, teamB);
-      if (allExistingMatchupKeys().has(key)) return alert('Duplicate blocked: these two teams are already playing each other.');
-      const amount = Number(document.getElementById('bbAmount').value || 0);
-      if (amount <= 0) return alert('Enter a valid bet amount.');
-      state.bets.push({ id: id(), teamA, teamB, area: document.getElementById('bbArea').value, amount, strokesA: Number(document.getElementById('bbStrokesA').value || 0), strokesB: Number(document.getElementById('bbStrokesB').value || 0) });
-      saveLocal(); render();
-    }
-    function removeBet(bid) { state.bets = state.bets.filter(b => b.id !== bid); saveLocal(); render(); }
 
-    function selectedWheelPool() { return [...document.querySelectorAll('.wheelPool:checked')].map(x => x.value); }
-    function generateWheelFromForm() {
-      const a1 = document.getElementById('wheelA1')?.value;
-      const a2 = document.getElementById('wheelA2')?.value;
-      const pool = selectedWheelPool().filter(pid => pid !== a1 && pid !== a2);
-      if (!a1 || !a2 || a1 === a2) throw new Error('Choose two different anchor players.');
-      if (pool.length < 2) throw new Error('Choose at least two pool players.');
-      const anchor = [a1, a2];
-      const existing = allExistingMatchupKeys();
-      const matchups = [];
-      for (let i = 0; i < pool.length; i++) {
-        for (let j = i + 1; j < pool.length; j++) {
-          const teamB = [pool[i], pool[j]];
-          const key = matchupKey(anchor, teamB);
-          if (!existing.has(key)) matchups.push({ id: id(), teamA: [...anchor], teamB, strokesA: 0, strokesB: 0 });
-        }
-      }
-      if (!matchups.length) throw new Error('No valid matchups were generated. They may all be duplicates.');
-      return matchups;
-    }
-    function previewWheel() {
-      try { wheelPreview = generateWheelFromForm(); render(); }
-      catch (e) { alert(e.message); }
-    }
-    function removeWheelPreview(idx) { wheelPreview.splice(idx, 1); render(); }
-    function saveWheel() {
-      try {
-        if (!wheelPreview.length) wheelPreview = generateWheelFromForm();
-        const amount = Number(document.getElementById('wheelAmount')?.value || 0);
-        if (amount <= 0) return alert('Enter a valid wheel amount.');
-        state.wheels.push({ id: id(), name: document.getElementById('wheelName')?.value || 'Wheel', amount, area: document.getElementById('wheelArea')?.value || 'total', matchups: wheelPreview });
-        wheelPreview = [];
-        saveLocal(); render();
-      } catch (e) { alert(e.message); }
-    }
-    function removeWheel(wid) { state.wheels = state.wheels.filter(w => w.id !== wid); saveLocal(); render(); }
+    function render(){ const results=calculateAll(); app.innerHTML=`<div class="max-w-6xl mx-auto px-4 py-4 md:py-8 safe-bottom">
+      <header class="mb-4 md:mb-6"><div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3"><div><p class="text-sm font-black text-green-800 uppercase tracking-wide">Golf Bet Manager</p><h1 class="text-3xl md:text-5xl font-black tracking-tight">Golf money made easy.</h1><p class="text-slate-600 mt-2 max-w-2xl">Upload Squabbit, build wheels, calculate shot-limit bets, and share what everyone owes.</p></div><div class="grid grid-cols-2 gap-2 md:flex"><button class="btn btn-secondary" onclick="loadSampleRound()">Load Sample</button><button class="btn btn-blue" onclick="shareGroupText()">Share Results</button></div></div></header>${renderNav()}${renderWarnings(results)}${renderActiveSection(results)}${renderBottomNav()}</div>`; initFilePonds(); saveLocal(); }
+    function renderNav(){ const steps=[['dashboard','Home'],['upload','Upload'],['players','Players'],['bestball','Best Ball'],['wheel','Wheel'],['custom','Manual'],['results','Results'],['data','Backup']]; return `<nav class="card p-2 mb-4 hidden md:block sticky top-0 z-20"><div class="flex gap-2 overflow-x-auto pb-1">${steps.map(([k,l])=>`<button class="step-link btn btn-ghost whitespace-nowrap ${activeSection===k?'active':''}" onclick="setSection('${k}')">${l}</button>`).join('')}</div></nav>`; }
+    function renderBottomNav(){ const steps=[['dashboard','Home'],['upload','Upload'],['bestball','Bets'],['wheel','Wheel'],['results','Results']]; return `<nav class="mobile-bottom-nav"><div class="flex gap-1">${steps.map(([k,l])=>`<button class="${activeSection===k?'active':''}" onclick="setSection('${k}')">${l}</button>`).join('')}</div></nav>`; }
+    function renderWarnings(results){ const w=[...(state.warnings||[]),...(results.warnings||[])].filter(Boolean); if(!w.length) return ''; return `<section class="card p-4 mb-4 bg-amber-50 border-amber-200"><h2 class="font-black text-amber-900 mb-2">Check these first</h2><ul class="list-disc pl-5 text-sm text-amber-900 space-y-1">${w.slice(0,7).map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul></section>`; }
+    function setSection(s){ activeSection=s; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+    function renderActiveSection(results){ return activeSection==='upload'?renderUpload():activeSection==='players'?renderPlayers():activeSection==='bestball'?renderBestBall():activeSection==='wheel'?renderWheel():activeSection==='custom'?renderCustom():activeSection==='results'?renderResults(results):activeSection==='data'?renderDataTools():renderDashboard(results); }
+    function statCard(t,v,s){ return `<section class="card p-5"><p class="text-sm font-black text-green-800 uppercase">${t}</p><p class="text-4xl font-black mt-1">${v}</p><p class="text-sm text-slate-600 mt-1">${s}</p></section>`; }
+    function renderDashboard(results){ const scoreCount=state.players.filter(p=>p.holes?.length).length; return `<main class="grid md:grid-cols-3 gap-4">${statCard('Players',state.players.length,'Loaded from Squabbit')}${statCard('With scores',scoreCount,'Ready for best ball')}${statCard('Payments',results.settlement.length,'Final callouts')}<section class="card p-5 md:col-span-2"><h2 class="text-xl font-black mb-3">Round setup</h2><div class="grid md:grid-cols-3 gap-3"><label><span class="text-sm font-bold">Round name</span><input class="input mt-1" value="${escapeHtml(state.round.title)}" oninput="state.round.title=this.value;saveLocal()"></label><label><span class="text-sm font-bold">Date</span><input class="input mt-1" value="${escapeHtml(state.round.dateText)}" oninput="state.round.dateText=this.value;saveLocal()"></label><label><span class="text-sm font-bold">Course</span><input class="input mt-1" value="${escapeHtml(state.round.courseName)}" oninput="state.round.courseName=this.value;saveLocal()"></label></div><div class="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4"><button class="btn btn-primary" onclick="setSection('upload')">Upload Squabbit</button><button class="btn btn-secondary" onclick="setSection('bestball')">Best Ball</button><button class="btn btn-secondary" onclick="setSection('wheel')">Wheel</button><button class="btn btn-blue" onclick="shareAppLink()">Share App Link</button></div></section><section class="card p-5"><h2 class="text-xl font-black mb-3">Phone sharing</h2><p class="text-sm text-slate-600 mb-3">Use Share Results to text the final payment list. Use Share App Link to send the website link.</p><button class="btn btn-blue w-full" onclick="shareGroupText()">Share Results</button></section><section class="card p-5 md:col-span-3"><h2 class="text-xl font-black mb-3">Quick callout</h2>${renderSettlementList(results)}</section></main>`; }
+    function renderUpload(){ return `<main class="grid md:grid-cols-2 gap-4"><section class="card p-5"><h2 class="text-2xl font-black mb-2">Upload Squabbit CSV</h2><p class="text-sm text-slate-600 mb-4">A new CSV replaces current Squabbit players and scores.</p><input type="file" id="csvPond" accept=".csv,text/csv"><div class="mt-4 flex flex-wrap gap-2"><button class="btn btn-secondary" onclick="loadSampleRound()">Load Sample</button><button class="btn btn-danger" onclick="clearCurrentRound()">Clear Round</button></div></section><section class="card p-5"><h2 class="text-xl font-black mb-3">Current import</h2><p><b>File:</b> ${escapeHtml(state.round.uploadedFileName||'No file')}</p><p><b>Round:</b> ${escapeHtml(state.round.title||'Not set')}</p><p><b>Course:</b> ${escapeHtml(state.round.courseName||'Not set')}</p><p class="mt-2"><b>Sections:</b> ${(state.round.rawSectionsFound||[]).map(s=>`<span class="pill bg-green-100 text-green-900 mr-1">${escapeHtml(s)}</span>`).join('')||'None'}</p></section></main>`; }
+    function renderPlayers(){ return `<main class="space-y-4"><section class="card p-5"><div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4"><div><h2 class="text-2xl font-black">Players and nicknames</h2><p class="text-sm text-slate-600">Edit aliases for names like ZD, Deal, Dad, Clay, Keith.</p></div><button class="btn btn-secondary" onclick="addBlankPlayer()">Add Player</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Hdcp</th><th>Tee</th><th>Total</th><th>Aliases</th><th></th></tr></thead><tbody>${state.players.map(p=>`<tr><td><input class="input min-w-[145px]" value="${escapeHtml(p.name)}" onchange="updatePlayer('${p.id}','name',this.value)"></td><td><input class="input w-24" value="${escapeHtml(p.handicapText??p.handicap??'')}" onchange="updatePlayer('${p.id}','handicapText',this.value);updatePlayer('${p.id}','handicap',parseFloat(this.value.replace('+',''))||null)"></td><td><input class="input min-w-[110px]" value="${escapeHtml(p.tee||'')}" onchange="updatePlayer('${p.id}','tee',this.value)"></td><td>${p.total??''}</td><td><input class="input min-w-[220px]" value="${escapeHtml((p.aliases||[]).join(', '))}" onchange="updateAliases('${p.id}',this.value)"></td><td><button class="btn btn-danger" onclick="removePlayer('${p.id}')">Remove</button></td></tr>`).join('')}</tbody></table></div></section><section class="card p-5"><h2 class="text-xl font-black mb-3">Course pars</h2><p class="text-sm text-slate-600 mb-3">Mill Creek par 5s are 2, 6, 12, and 16.</p><div class="grid grid-cols-3 md:grid-cols-9 gap-2">${Array.from({length:18},(_,i)=>i+1).map(h=>`<label><span class="text-xs font-bold">Hole ${h}</span><input class="input mt-1" type="number" value="${state.round.pars[h]||''}" onchange="state.round.pars[${h}]=Number(this.value)||0;saveLocal()"></label>`).join('')}</div></section></main>`; }
+    function renderBestBall(){ return `<main class="space-y-4"><section class="card p-5"><h2 class="text-2xl font-black mb-2">Add 2v2 best ball bet</h2><p class="text-sm text-slate-600 mb-4">Money is now by shot limit. Example: $3 per shot, max 7. Win by 7 means each losing player pays a matched winning player $21.</p><div class="grid md:grid-cols-4 gap-3"><label><span class="text-sm font-bold">Team A 1</span><select id="bbA1" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">Team A 2</span><select id="bbA2" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">Team B 1</span><select id="bbB1" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">Team B 2</span><select id="bbB2" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">Side</span><select id="bbArea" class="input mt-1"><option value="total">Total 18</option><option value="front">Front 9</option><option value="back">Back 9</option></select></label><label><span class="text-sm font-bold">Dollars per shot</span><input id="bbDps" class="input mt-1" type="number" min="0" step="0.01" value="3"></label><label><span class="text-sm font-bold">Max shots</span><input id="bbMax" class="input mt-1" type="number" min="0" step="1" value="7"></label><label><span class="text-sm font-bold">Shots A / B</span><div class="grid grid-cols-2 gap-2 mt-1"><input id="bbStrokesA" class="input" type="number" step="0.5" value="0"><input id="bbStrokesB" class="input" type="number" step="0.5" value="0"></div></label></div><button class="btn btn-primary mt-4 w-full md:w-auto" onclick="addBestBallBet()">Save Bet</button></section><section class="card p-5"><h2 class="text-xl font-black mb-3">Saved best ball bets</h2>${renderBetTable()}</section></main>`; }
+    function renderBetTable(){ if(!state.bets.length) return '<p>No best ball bets yet.</p>'; return `<div class="table-wrap"><table><thead><tr><th>Matchup</th><th>Side</th><th>Rate</th><th>Max</th><th></th></tr></thead><tbody>${state.bets.map(b=>`<tr><td>${teamLabel(b.teamA)} vs ${teamLabel(b.teamB)}</td><td>${areaLabel(b.area)}</td><td>${money(b.dollarsPerShot??b.amount??3)}/shot</td><td>${b.maxShots??7}</td><td><button class="btn btn-danger" onclick="removeBet('${b.id}')">Remove</button></td></tr>`).join('')}</tbody></table></div>`; }
+    function renderWheel(){ return `<main class="space-y-4"><section class="card p-5"><h2 class="text-2xl font-black mb-2">Build wheel bet</h2><p class="text-sm text-slate-600 mb-4">The winner payments are matched by position: losing player 1 pays winning player 1, losing player 2 pays winning player 2.</p><div class="grid md:grid-cols-5 gap-3"><label><span class="text-sm font-bold">Wheel name</span><input id="wheelName" class="input mt-1" value="Weekend Wheel"></label><label><span class="text-sm font-bold">Anchor 1</span><select id="wheelA1" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">Anchor 2</span><select id="wheelA2" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">$/shot</span><input id="wheelDps" class="input mt-1" type="number" value="3"></label><label><span class="text-sm font-bold">Max shots</span><input id="wheelMax" class="input mt-1" type="number" value="7"></label><label><span class="text-sm font-bold">Side</span><select id="wheelArea" class="input mt-1"><option value="total">Total 18</option><option value="front">Front 9</option><option value="back">Back 9</option></select></label></div><div class="mt-4"><p class="font-black mb-2">Pool to wheel against</p><div class="grid grid-cols-2 md:grid-cols-4 gap-2">${state.players.map(p=>`<label class="flex items-center gap-2 p-2 rounded-xl border border-slate-200"><input type="checkbox" class="wheelPool" value="${p.id}"><span>${escapeHtml(p.name)}</span></label>`).join('')}</div></div><div class="mt-4 flex flex-wrap gap-2"><button class="btn btn-secondary" onclick="previewWheel()">Preview Wheel</button><button class="btn btn-primary" onclick="saveWheel()">Save Wheel</button></div><div class="mt-4">${renderWheelPreview()}</div></section><section class="card p-5"><h2 class="text-xl font-black mb-3">Saved wheels</h2>${renderSavedWheels()}</section></main>`; }
+    function renderWheelPreview(){ if(!wheelPreview.length) return '<p class="text-sm text-slate-600">Preview shows here before saving.</p>'; return `<div class="rounded-2xl border p-3"><p class="font-black mb-2">Preview</p>${wheelPreview.map((m,i)=>`<div class="flex items-center justify-between gap-2 border-b py-2"><span>${teamLabel(m.teamA)} vs ${teamLabel(m.teamB)}</span><button class="btn btn-danger py-2" onclick="removeWheelPreview(${i})">Remove</button></div>`).join('')}</div>`; }
+    function renderSavedWheels(){ if(!state.wheels.length) return '<p>No wheels saved yet.</p>'; return state.wheels.map(w=>`<div class="rounded-2xl border p-3 mb-3"><div class="flex items-center justify-between gap-3"><div><p class="font-black">${escapeHtml(w.name)}</p><p class="text-sm text-slate-600">${w.matchups.length} matchups · ${money(w.dollarsPerShot)}/shot · max ${w.maxShots}</p></div><button class="btn btn-danger" onclick="removeWheel('${w.id}')">Remove</button></div><div class="mt-2 text-sm">${w.matchups.map(m=>`<p>${teamLabel(m.teamA)} vs ${teamLabel(m.teamB)}</p>`).join('')}</div></div>`).join(''); }
+    function renderCustom(){ return `<main class="space-y-4"><section class="card p-5"><h2 class="text-2xl font-black mb-3">Manual bets</h2><div class="grid md:grid-cols-5 gap-3"><label><span class="text-sm font-bold">Type</span><select id="customType" class="input mt-1"><option>Custom</option><option>Skins</option><option>Twos club</option><option>Strokeplay</option></select></label><label><span class="text-sm font-bold">Winner</span><select id="customWinner" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">Payer</span><select id="customLoser" class="input mt-1">${playerOptions()}</select></label><label><span class="text-sm font-bold">Amount</span><input id="customAmount" class="input mt-1" type="number" value="10"></label><label><span class="text-sm font-bold">Label</span><input id="customLabel" class="input mt-1" placeholder="Skins, twos, closest..."></label></div><button class="btn btn-primary mt-4" onclick="addCustomBet()">Save Manual Bet</button></section><section class="card p-5"><h2 class="text-xl font-black mb-3">Saved manual bets</h2>${renderCustomTable()}</section></main>`; }
+    function renderCustomTable(){ if(!state.customBets.length) return '<p>No manual bets saved.</p>'; return `<div class="table-wrap"><table><thead><tr><th>Type</th><th>Winner</th><th>Payer</th><th>Amount</th><th></th></tr></thead><tbody>${state.customBets.map(b=>`<tr><td>${escapeHtml(b.type)}</td><td>${playerName(b.winner)}</td><td>${playerName(b.loser)}</td><td>${money(b.amount)}</td><td><button class="btn btn-danger" onclick="removeCustomBet('${b.id}')">Remove</button></td></tr>`).join('')}</tbody></table></div>`; }
+    function renderResults(results){ return `<main class="space-y-4"><section class="card p-5"><div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-3"><div><h2 class="text-2xl font-black">Final results</h2><p class="text-sm text-slate-600">Shot limit example: win by 7 at $3 with max 7 equals $21 per losing player.</p></div><div class="flex flex-wrap gap-2"><button class="btn btn-blue" onclick="shareGroupText()">Share Text</button><button class="btn btn-primary" onclick="downloadGroupPdf()">Full PDF</button><button class="btn btn-secondary" onclick="downloadAllPlayerPdfs()">Player PDFs</button></div></div>${renderSettlementList(results)}</section><section class="card p-5"><h2 class="text-xl font-black mb-3">Player totals</h2>${renderTotalsTable(results)}</section><section class="card p-5"><h2 class="text-xl font-black mb-3">Bet audit</h2>${renderResultsTable(results)}</section></main>`; }
+    function renderSettlementList(results){ if(!results.settlement.length) return '<p>No payments owed yet, or all bets pushed/unresolved.</p>'; return `<div class="grid md:grid-cols-2 gap-2">${results.settlement.map(s=>`<div class="p-3 rounded-2xl bg-green-50 border border-green-200"><b>${playerName(s.from)}</b> pays <b>${playerName(s.to)}</b> <span class="font-black">${money(s.amount)}</span></div>`).join('')}</div>`; }
+    function renderTotalsTable(results){ return `<div class="table-wrap"><table><thead><tr><th>Player</th><th>Won</th><th>Lost</th><th>Net</th><th>Share</th></tr></thead><tbody>${state.players.map(p=>{ const t=results.totals[p.id]||{won:0,lost:0,net:0}; return `<tr><td class="font-bold">${escapeHtml(p.name)}</td><td>${money(t.won)}</td><td>${money(t.lost)}</td><td class="font-black ${t.net>=0?'text-green-700':'text-red-700'}">${money(t.net)}</td><td><button class="btn btn-blue" onclick="sharePlayerText('${p.id}')">Share</button></td></tr>`; }).join('')}</tbody></table></div>`; }
+    function renderResultsTable(results){ if(!results.results.length) return '<p>No calculated bets yet.</p>'; return `<div class="space-y-2">${results.results.map(r=>`<div class="rounded-2xl border p-3 ${r.status==='error'?'border-red-200 bg-red-50':''}"><div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2"><p class="font-black">${escapeHtml(r.label)}</p><span class="pill ${r.status==='complete'?'bg-green-100 text-green-900':r.status==='push'?'bg-slate-100 text-slate-700':'bg-red-100 text-red-900'}">${escapeHtml(r.status)}</span></div>${r.error?`<p class="text-sm text-red-700 mt-1">${escapeHtml(r.error)}</p>`:''}${r.transfers?.length?`<div class="text-sm mt-2">${r.transfers.map(t=>`<p>${playerName(t.from)} pays ${playerName(t.to)} ${money(t.amount)}</p>`).join('')}</div>`:''}</div>`).join('')}</div>`; }
+    function renderDataTools(){ return `<main class="grid md:grid-cols-2 gap-4"><section class="card p-5"><h2 class="text-2xl font-black mb-3">Save and backup</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-2"><button class="btn btn-primary" onclick="saveNamedRound()">Save Round</button><button class="btn btn-secondary" onclick="loadNamedRound()">Load Saved</button><button class="btn btn-blue" onclick="exportJsonBackup()">Export Backup</button><button class="btn btn-danger" onclick="clearCurrentRound()">Clear Round</button></div><label class="block mt-4"><span class="text-sm font-bold">Import JSON backup</span><input class="input mt-1" type="file" accept="application/json,.json" onchange="importJsonBackup(this.files[0])"></label></section><section class="card p-5"><h2 class="text-xl font-black mb-3">Share with anyone</h2><p class="text-sm text-slate-600 mb-3">Use Share App Link for the website. Use Export Backup if someone needs the exact same round data on their phone.</p><div class="grid gap-2"><button class="btn btn-blue" onclick="shareAppLink()">Share App Link</button><button class="btn btn-secondary" onclick="shareGroupText()">Share Results Text</button></div></section></main>`; }
 
-    function addCustomBet() {
-      const type = document.getElementById('customType').value;
-      const winner = document.getElementById('customWinner').value;
-      const loser = document.getElementById('customLoser').value;
-      const amount = Number(document.getElementById('customAmount').value || 0);
-      const label = document.getElementById('customLabel').value || type;
-      if (!winner || !loser || winner === loser) return alert('Choose a different winner and payer.');
-      if (amount <= 0) return alert('Enter a valid amount.');
-      state.customBets.push({ id: id(), type, winner, loser, amount, label });
-      saveLocal(); render();
-    }
-    function removeCustomBet(cid) { state.customBets = state.customBets.filter(b => b.id !== cid); saveLocal(); render(); }
+    function initFilePonds(){ const csvEl=document.getElementById('csvPond'); if(csvEl&&!csvEl.dataset.ponded&&window.FilePond){ csvEl.dataset.ponded='true'; FilePond.create(csvEl,{allowMultiple:false,labelIdle:'Drop Squabbit CSV or <span class="filepond--label-action">Browse</span>'}).on('addfile',async(err,item)=>{ if(err)return; const text=await item.file.text(); state=parseSquabbitCsv(text,item.file.name); activeSection='players'; saveLocal(); render(); }); } }
+    function updatePlayer(pid,field,value){ const p=getPlayer(pid); if(!p)return; p[field]=value; if(field==='name'&&(!p.aliases||!p.aliases.length)) p.aliases=buildAliases(value); saveLocal(); }
+    function updateAliases(pid,value){ const p=getPlayer(pid); if(!p)return; p.aliases=value.split(',').map(clean).filter(Boolean); saveLocal(); }
+    function addBlankPlayer(){ const nid=id(); state.players.push({id:nid,name:'New Player',aliases:['New Player'],holes:[],statRows:[]}); saveLocal(); render(); }
+    function removePlayer(pid){ if(!confirm('Remove this player?'))return; state.players=state.players.filter(p=>p.id!==pid); saveLocal(); render(); }
+    function addBestBallBet(){ const teamA=[document.getElementById('bbA1').value,document.getElementById('bbA2').value].filter(Boolean), teamB=[document.getElementById('bbB1').value,document.getElementById('bbB2').value].filter(Boolean), all=[...teamA,...teamB]; if(teamA.length!==2||teamB.length!==2||new Set(all).size!==4) return alert('Pick 4 different players.'); if(allExistingMatchupKeys().has(matchupKey(teamA,teamB))) return alert('Duplicate blocked: these teams already play each other.'); const dollarsPerShot=Number(document.getElementById('bbDps').value||0), maxShots=Number(document.getElementById('bbMax').value||0); if(dollarsPerShot<=0||maxShots<=0) return alert('Enter dollars per shot and max shots.'); state.bets.push({id:id(),teamA,teamB,area:document.getElementById('bbArea').value,dollarsPerShot,maxShots,strokesA:Number(document.getElementById('bbStrokesA').value||0),strokesB:Number(document.getElementById('bbStrokesB').value||0)}); saveLocal(); render(); }
+    function removeBet(bid){ state.bets=state.bets.filter(b=>b.id!==bid); saveLocal(); render(); }
+    function selectedWheelPool(){ return [...document.querySelectorAll('.wheelPool:checked')].map(x=>x.value); }
+    function generateWheelFromForm(){ const a1=document.getElementById('wheelA1')?.value, a2=document.getElementById('wheelA2')?.value, pool=selectedWheelPool().filter(pid=>pid!==a1&&pid!==a2); if(!a1||!a2||a1===a2) throw new Error('Choose two different anchor players.'); if(pool.length<2) throw new Error('Choose at least two pool players.'); const anchor=[a1,a2], existing=allExistingMatchupKeys(), matchups=[]; for(let i=0;i<pool.length;i++) for(let j=i+1;j<pool.length;j++){ const teamB=[pool[i],pool[j]], key=matchupKey(anchor,teamB); if(!existing.has(key)) matchups.push({id:id(),teamA:[...anchor],teamB,strokesA:0,strokesB:0}); } if(!matchups.length) throw new Error('No valid matchups generated. They may all be duplicates.'); return matchups; }
+    function previewWheel(){ try{ wheelPreview=generateWheelFromForm(); render(); } catch(e){ alert(e.message); } }
+    function removeWheelPreview(i){ wheelPreview.splice(i,1); render(); }
+    function saveWheel(){ try{ if(!wheelPreview.length) wheelPreview=generateWheelFromForm(); const dollarsPerShot=Number(document.getElementById('wheelDps')?.value||0), maxShots=Number(document.getElementById('wheelMax')?.value||0); if(dollarsPerShot<=0||maxShots<=0) return alert('Enter dollars per shot and max shots.'); state.wheels.push({id:id(),name:document.getElementById('wheelName')?.value||'Wheel',dollarsPerShot,maxShots,area:document.getElementById('wheelArea')?.value||'total',matchups:wheelPreview}); wheelPreview=[]; saveLocal(); render(); } catch(e){ alert(e.message); } }
+    function removeWheel(wid){ state.wheels=state.wheels.filter(w=>w.id!==wid); saveLocal(); render(); }
+    function addCustomBet(){ const type=document.getElementById('customType').value,winner=document.getElementById('customWinner').value,loser=document.getElementById('customLoser').value,amount=Number(document.getElementById('customAmount').value||0),label=document.getElementById('customLabel').value||type; if(!winner||!loser||winner===loser)return alert('Choose a different winner and payer.'); if(amount<=0)return alert('Enter a valid amount.'); state.customBets.push({id:id(),type,winner,loser,amount,label}); saveLocal(); render(); }
+    function removeCustomBet(cid){ state.customBets=state.customBets.filter(b=>b.id!==cid); saveLocal(); render(); }
+    function saveNamedRound(){ localStorage.setItem(SAVED_KEY,JSON.stringify(state)); alert('Round saved on this device.'); }
+    function loadNamedRound(){ const raw=localStorage.getItem(SAVED_KEY); if(!raw)return alert('No saved round found.'); state=JSON.parse(raw); saveLocal(); render(); }
+    function clearCurrentRound(){ if(!confirm('Clear the current round?'))return; state=createEmptyState(); saveLocal(); render(); }
+    function exportJsonBackup(){ const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}), url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=`${(state.round.title||'golf-round').replace(/[^a-z0-9]+/gi,'-')}-backup.json`; a.click(); URL.revokeObjectURL(url); }
+    function importJsonBackup(file){ if(!file)return; const reader=new FileReader(); reader.onload=()=>{ try{ state=JSON.parse(reader.result); saveLocal(); render(); } catch{ alert('JSON backup could not be read.'); } }; reader.readAsText(file); }
 
-    function saveNamedRound() {
-      localStorage.setItem(SAVED_KEY, JSON.stringify(state));
-      alert('Round saved on this device.');
-    }
-    function loadNamedRound() {
-      const raw = localStorage.getItem(SAVED_KEY);
-      if (!raw) return alert('No saved round found on this device.');
-      Object.assign(state, JSON.parse(raw));
-      saveLocal(); render();
-    }
-    function clearCurrentRound() {
-      if (!confirm('Clear the current round from this device?')) return;
-      Object.assign(state, createEmptyState());
-      saveLocal(); render();
-    }
-    function exportJsonBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${(state.round.title || 'golf-round').replace(/[^a-z0-9]+/gi, '-')}-backup.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-    function importJsonBackup(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const imported = JSON.parse(reader.result);
-          Object.assign(state, imported);
-          saveLocal(); render();
-        } catch (_) { alert('That JSON backup could not be read.'); }
-      };
-      reader.readAsText(file);
-    }
+    function shareText(text,title='Golf Bet Manager'){ if(navigator.share) navigator.share({title,text}).catch(()=>{}); else navigator.clipboard.writeText(text).then(()=>alert('Copied to clipboard.')); }
+    function groupShareText(){ const r=calculateAll(); const lines=[state.round.title||'Golf Bet Results', state.round.courseName||'', state.round.dateText||'', '', 'Final payments:']; if(!r.settlement.length) lines.push('No payments owed.'); r.settlement.forEach(s=>lines.push(`${playerName(s.from)} pays ${playerName(s.to)} ${money(s.amount)}`)); return lines.filter((x,i)=>x!==''||i<4).join('\n'); }
+    function shareGroupText(){ shareText(groupShareText(),'Golf Bet Results'); }
+    function sharePlayerText(pid){ const r=calculateAll(), p=getPlayer(pid), t=r.totals[pid]||{won:0,lost:0,net:0}; const lines=[`${p?.name||'Player'} golf bets`, `Won ${money(t.won)} | Lost ${money(t.lost)} | Net ${money(t.net)}`, '', 'Payments:']; const mine=r.settlement.filter(s=>s.from===pid||s.to===pid); if(!mine.length) lines.push('No payments for you.'); mine.forEach(s=>lines.push(`${playerName(s.from)} pays ${playerName(s.to)} ${money(s.amount)}`)); shareText(lines.join('\n'),`${p?.name||'Player'} Golf Bets`); }
+    function shareAppLink(){ const text=`Golf Bet Manager app link:\n${location.href}\n\nOpen it on your phone. iPhone: Safari > Share > Add to Home Screen. Android: Chrome > three dots > Add to Home Screen.`; shareText(text,'Golf Bet Manager App Link'); }
 
-    /**********************************************************************
-     * PDF downloads.
-     **********************************************************************/
-
-    function makePdfBase(title) {
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ unit: 'pt', format: 'letter' });
-      let y = 42;
-      doc.setFont('helvetica', 'bold');
-      doc.setFontSize(18);
-      doc.text(title, 40, y);
-      y += 24;
-      doc.setFont('helvetica', 'normal');
-      doc.setFontSize(10);
-      doc.text(`${state.round.title || ''}  ${state.round.dateText || ''}  ${state.round.courseName || ''}`, 40, y);
-      y += 24;
-      return { doc, y };
-    }
-    function addLine(doc, text, y, options = {}) {
-      if (y > 740) { doc.addPage(); y = 42; }
-      doc.setFont('helvetica', options.bold ? 'bold' : 'normal');
-      doc.setFontSize(options.size || 10);
-      const lines = doc.splitTextToSize(String(text), 530);
-      doc.text(lines, 40, y);
-      return y + (lines.length * (options.size || 10)) + 8;
-    }
-    function downloadGroupPdf() {
-      const results = calculateAll();
-      const { doc } = makePdfBase('Full Group Golf Bet Results');
-      let y = 90;
-      y = addLine(doc, 'Final settlement', y, { bold: true, size: 14 });
-      if (!results.settlement.length) y = addLine(doc, 'No payments owed yet.', y);
-      results.settlement.forEach(s => y = addLine(doc, `${playerName(s.from)} pays ${playerName(s.to)} ${money(s.amount)}`, y));
-      y += 8;
-      y = addLine(doc, 'Player totals', y, { bold: true, size: 14 });
-      state.players.forEach(p => {
-        const t = results.totals[p.id] || { won: 0, lost: 0, net: 0 };
-        y = addLine(doc, `${p.name}: Won ${money(t.won)} | Lost ${money(t.lost)} | Net ${money(t.net)}`, y);
-      });
-      y += 8;
-      y = addLine(doc, 'Bet audit', y, { bold: true, size: 14 });
-      results.results.forEach(r => {
-        y = addLine(doc, `${r.status.toUpperCase()} - ${r.label}`, y, { bold: true });
-        if (r.error) y = addLine(doc, `Error: ${r.error}`, y);
-        (r.transfers || []).forEach(t => y = addLine(doc, `  ${playerName(t.from)} pays ${playerName(t.to)} ${money(t.amount)}`, y));
-      });
-      doc.save('golf-bet-manager-full-group.pdf');
-    }
-    function downloadPlayerPdf(pid) {
-      const results = calculateAll();
-      const p = getPlayer(pid);
-      const { doc } = makePdfBase(`${p?.name || 'Player'} Golf Bet Summary`);
-      let y = 90;
-      const t = results.totals[pid] || { won: 0, lost: 0, net: 0 };
-      y = addLine(doc, `Summary: Won ${money(t.won)} | Lost ${money(t.lost)} | Net ${money(t.net)}`, y, { bold: true, size: 14 });
-      y += 8;
-      y = addLine(doc, 'Settlement lines for this player', y, { bold: true, size: 13 });
-      const playerSettles = results.settlement.filter(s => s.from === pid || s.to === pid);
-      if (!playerSettles.length) y = addLine(doc, 'No consolidated payments for this player.', y);
-      playerSettles.forEach(s => y = addLine(doc, `${playerName(s.from)} pays ${playerName(s.to)} ${money(s.amount)}`, y));
-      y += 8;
-      y = addLine(doc, 'Bets involving this player', y, { bold: true, size: 13 });
-      const playerResults = results.results.filter(r => (r.involved || []).includes(pid));
-      if (!playerResults.length) y = addLine(doc, 'No bets found for this player.', y);
-      playerResults.forEach(r => {
-        y = addLine(doc, `${r.status.toUpperCase()} - ${r.label}`, y, { bold: true });
-        (r.transfers || []).filter(tr => tr.from === pid || tr.to === pid).forEach(tr => y = addLine(doc, `${playerName(tr.from)} pays ${playerName(tr.to)} ${money(tr.amount)}`, y));
-        if (r.error) y = addLine(doc, `Error: ${r.error}`, y);
-      });
-      doc.save(`${(p?.name || 'player').replace(/[^a-z0-9]+/gi, '-')}-golf-bets.pdf`);
-    }
-    function downloadAllPlayerPdfs() {
-      state.players.forEach((p, index) => setTimeout(() => downloadPlayerPdf(p.id), index * 300));
-    }
+    function makePdfBase(title){ const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'pt',format:'letter'}); let y=42; doc.setFont('helvetica','bold'); doc.setFontSize(18); doc.text(title,40,y); y+=24; doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.text(`${state.round.title||''}  ${state.round.dateText||''}  ${state.round.courseName||''}`,40,y); return {doc,y:y+28}; }
+    function addLine(doc,text,y,opt={}){ if(y>740){doc.addPage();y=42;} doc.setFont('helvetica',opt.bold?'bold':'normal'); doc.setFontSize(opt.size||10); const lines=doc.splitTextToSize(String(text),530); doc.text(lines,40,y); return y+(lines.length*(opt.size||10))+8; }
+    function downloadGroupPdf(){ const r=calculateAll(); const {doc}=makePdfBase('Full Group Golf Bet Results'); let y=90; y=addLine(doc,'Final settlement',y,{bold:true,size:14}); if(!r.settlement.length)y=addLine(doc,'No payments owed yet.',y); r.settlement.forEach(s=>y=addLine(doc,`${playerName(s.from)} pays ${playerName(s.to)} ${money(s.amount)}`,y)); y+=8; y=addLine(doc,'Player totals',y,{bold:true,size:14}); state.players.forEach(p=>{ const t=r.totals[p.id]||{won:0,lost:0,net:0}; y=addLine(doc,`${p.name}: Won ${money(t.won)} | Lost ${money(t.lost)} | Net ${money(t.net)}`,y); }); y+=8; y=addLine(doc,'Bet audit',y,{bold:true,size:14}); r.results.forEach(x=>{ y=addLine(doc,`${x.status.toUpperCase()} - ${x.label}`,y,{bold:true}); if(x.error)y=addLine(doc,`Error: ${x.error}`,y); (x.transfers||[]).forEach(t=>y=addLine(doc,`  ${playerName(t.from)} pays ${playerName(t.to)} ${money(t.amount)}`,y)); }); doc.save('golf-bet-manager-full-group.pdf'); }
+    function downloadPlayerPdf(pid){ const r=calculateAll(), p=getPlayer(pid), {doc}=makePdfBase(`${p?.name||'Player'} Golf Bet Summary`); let y=90; const t=r.totals[pid]||{won:0,lost:0,net:0}; y=addLine(doc,`Summary: Won ${money(t.won)} | Lost ${money(t.lost)} | Net ${money(t.net)}`,y,{bold:true,size:14}); y+=8; y=addLine(doc,'Payments for this player',y,{bold:true,size:13}); const mine=r.settlement.filter(s=>s.from===pid||s.to===pid); if(!mine.length)y=addLine(doc,'No payments for this player.',y); mine.forEach(s=>y=addLine(doc,`${playerName(s.from)} pays ${playerName(s.to)} ${money(s.amount)}`,y)); y+=8; y=addLine(doc,'Bets involving this player',y,{bold:true,size:13}); r.results.filter(x=>(x.involved||[]).includes(pid)).forEach(x=>{ y=addLine(doc,`${x.status.toUpperCase()} - ${x.label}`,y,{bold:true}); (x.transfers||[]).filter(t=>t.from===pid||t.to===pid).forEach(t=>y=addLine(doc,`${playerName(t.from)} pays ${playerName(t.to)} ${money(t.amount)}`,y)); if(x.error)y=addLine(doc,`Error: ${x.error}`,y); }); doc.save(`${(p?.name||'player').replace(/[^a-z0-9]+/gi,'-')}-golf-bets.pdf`); }
+    function downloadAllPlayerPdfs(){ state.players.forEach((p,i)=>setTimeout(()=>downloadPlayerPdf(p.id),i*250)); }
 
     render();
-
-    /**********************************************************************
-     * Optional future PWA files after the one-file version works:
-     *
-     * 1. manifest.webmanifest
-     *    - App name, short name, display mode, theme color, icons.
-     *
-     * 2. sw.js
-     *    - Service worker that caches index.html and CDN assets for better
-     *      offline behavior at the course.
-     *
-     * 3. app icons
-     *    - 192x192 and 512x512 PNG icons for iPhone/Android install screens.
-     *
-     * This first GitHub Pages version does not require those files.
-     **********************************************************************/
   </script>
 </body>
 </html>
-
